@@ -106,6 +106,7 @@ export function DashboardClient({ siteId }: DashboardClientProps) {
     let isMounted = true;
 
     function pollLive() {
+      if (document.hidden) return;
       fetch(`/api/live?siteId=${encodeURIComponent(siteId)}`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data: LiveStats | null) => {

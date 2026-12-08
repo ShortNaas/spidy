@@ -78,23 +78,38 @@ export function GlobeLive({
     });
     globeRef.current = globe;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let running = false;
+    let drawnPhi = Number.NaN;
+    let drawnWidth = 0;
 
+    // Draw only when something changed; under reduced motion phi stays put unless dragged
     const animate = () => {
       if (pointerStartRef.current === null && !prefersReducedMotion) {
         phiRef.current += 0.003;
       }
-      globe.update({
-        phi: phiRef.current,
-        width: width * 2,
-        height: width * 2,
-      });
+      if (phiRef.current !== drawnPhi || width !== drawnWidth) {
+        globe.update({ phi: phiRef.current, width: width * 2, height: width * 2 });
+        drawnPhi = phiRef.current;
+        drawnWidth = width;
+      }
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    animationFrameId = requestAnimationFrame(animate);
+    // Pause the loop while the globe is offscreen
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true;
+        animationFrameId = requestAnimationFrame(animate);
+      } else if (!entry.isIntersecting && running) {
+        running = false;
+        cancelAnimationFrame(animationFrameId);
+      }
+    });
+    observer.observe(canvasRef.current);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animationFrameId);
       globe.destroy();
       globeRef.current = null;
@@ -151,7 +166,7 @@ export function GlobeLive({
       <div className="relative w-full flex-1 max-w-[360px] aspect-square flex items-center justify-center">
         <canvas
           ref={canvasRef}
-          style={{ width: "100%", height: "100%", contain: "layout paint size" }}
+          style={{ width: "100%", height: "100%", contain: "layout paint size", touchAction: "pan-y" }}
           onPointerDown={(e) => {
             pointerStartRef.current = e.clientX;
             try {
