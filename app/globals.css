@@ -151,6 +151,18 @@ body {
   animation: live-pulse 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+/* Skeleton sheen sweep: Skeleton starts the layer at translate -100% and moves it across.
+   Registered in @theme so Tailwind keeps the keyframes and generates animate-shimmer. */
+@theme {
+  --animate-shimmer: shimmer 1.6s infinite;
+
+  @keyframes shimmer {
+    to {
+      translate: 100% 0;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
