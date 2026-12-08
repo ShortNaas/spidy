@@ -7,6 +7,7 @@ import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 import { HeroGlobe } from "@/components/landing/HeroGlobe";
 import { ShowcaseFrame } from "@/components/landing/ShowcaseFrame";
+import demoData from "@/lib/demo-data.json";
 
 export const metadata = {
   title: "Spidy · Privacy-First Web Analytics",
@@ -121,14 +122,14 @@ export default async function LandingPage() {
 
             {/* Globe in 32px-radius frame with .sheen */}
             <div className="lg:col-span-5 flex justify-center">
-              <HeroGlobe />
+              <HeroGlobe markers={demoData.markers} />
             </div>
           </div>
         </section>
 
         {/* 3. One Showcase Frame: 32px radius with ember heatmap & hatched bar chart */}
         <section>
-          <ShowcaseFrame />
+          <ShowcaseFrame calendar={demoData.calendar} />
         </section>
 
         {/* 4. How It Works: Connected steps with thin lines and dot nodes (NEXORA style) */}

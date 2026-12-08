@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import demoData from "@/lib/demo-data.json";
-import { CalendarHeatmap } from "@/components/viz/CalendarHeatmap";
+import { CalendarHeatmap, type CalendarDayData } from "@/components/viz/CalendarHeatmap";
 import { BarChart } from "@/components/viz/BarChart";
 
 const SHOWCASE_BARS = [
@@ -19,7 +18,7 @@ const SHOWCASE_BARS = [
  * A single large 32px-radius frame with the ember heatmap and one hatched bar chart on lib/demo-data.json,
  * a heading and one muted line. Nothing else visual.
  */
-export function ShowcaseFrame() {
+export function ShowcaseFrame({ calendar }: { calendar: CalendarDayData[] }) {
   return (
     <div className="rounded-4xl bg-surface border border-border p-6 sm:p-10 sheen overflow-hidden">
       <div className="mb-8">
@@ -34,7 +33,7 @@ export function ShowcaseFrame() {
       <div className="space-y-8">
         {/* Ember Calendar Heatmap */}
         <div>
-          <CalendarHeatmap data={demoData.calendar} embedded />
+          <CalendarHeatmap data={calendar} embedded />
         </div>
 
         {/* Hatched Ember Bar Distribution */}

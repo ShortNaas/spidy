@@ -2,7 +2,7 @@
 
 import React from "react";
 import dynamic from "next/dynamic";
-import demoData from "@/lib/demo-data.json";
+import type { GlobeMarker } from "@/components/viz/GlobeLive";
 
 const GlobeLive = dynamic(
   () => import("@/components/viz/GlobeLive").then((m) => m.GlobeLive),
@@ -17,11 +17,12 @@ const GlobeLive = dynamic(
 /**
  * Spidy v3 Landing Hero Globe:
  * Static-seeded 3D globe rendered in a 32px-radius frame with .sheen.
+ * Markers come from the server page so the full demo dataset stays out of the client bundle.
  */
-export function HeroGlobe() {
+export function HeroGlobe({ markers }: { markers: GlobeMarker[] }) {
   return (
     <div className="relative w-full max-w-[440px] aspect-square mx-auto flex flex-col justify-between rounded-4xl bg-surface border border-border p-6 sm:p-7 sheen overflow-hidden shadow-[0_0_24px_rgba(255,255,255,0.25)]">
-      <GlobeLive markers={demoData.markers} embedded />
+      <GlobeLive markers={markers} embedded />
     </div>
   );
 }
