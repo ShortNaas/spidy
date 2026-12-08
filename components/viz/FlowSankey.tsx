@@ -94,7 +94,7 @@ export function FlowSankey({
           <Skeleton className="h-4 w-28" />
           <Skeleton className="h-4 w-24" />
         </div>
-        <Skeleton className="w-full h-52 rounded-2xl" />
+        <Skeleton className="w-full h-52 rounded-3xl" />
         <span className="text-xs text-muted font-mono mt-4">
           Computing user journey pathways...
         </span>

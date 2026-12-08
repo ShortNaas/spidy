@@ -161,7 +161,7 @@ export function WorldChoropleth({
         aria-busy="true"
         aria-label="Loading world choropleth"
       >
-        <Skeleton className="w-full h-56 rounded-2xl" />
+        <Skeleton className="w-full h-56 rounded-3xl" />
         <span className="text-xs text-muted font-mono mt-4">
           Rendering geographic choropleth projection...
         </span>

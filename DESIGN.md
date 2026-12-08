@@ -63,9 +63,10 @@ rounded:
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "24px"
-  xxl: "32px"
-  full: "9999px"
+  xl: "20px"     # inputs, tooltips, table header cells
+  3xl: "24px"    # cards and panels
+  4xl: "32px"
+  full: "9999px" # buttons, tabs, chips, badges
 spacing:
   xs: "4px"
   sm: "8px"
@@ -96,11 +97,11 @@ components:
   input-field:
     backgroundColor: "{colors.subtle}"
     textColor: "{colors.text}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.xl}"
     padding: "10px 14px"
   card-container:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.3xl}"
     padding: "20px 24px"
 ---
 
@@ -253,7 +254,7 @@ Label (muted 13px), value (Poppins 300, 40px; live values in mono), delta pill (
 - **Tooltip:** `bg-raised border border-border-hover rounded-xl px-3 py-2`, mono 12px values.
 
 ### Inputs
-`bg-subtle border border-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-faint`. Focus: `border-white ring-1 ring-white/60`. Error: `border-rose-500/50 bg-rose-950/30`, message in 12px rose below.
+`bg-subtle border border-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-muted`. Focus: `border-white ring-1 ring-white/60`. Error: `border-rose-500/50 bg-rose-950/30`, message in 12px rose below.
 
 ### Tables
 Header row on Raised with muted 12px text, rows divided by hairlines, hover Raised, numeric columns right-aligned in mono, optional inline hatched-ember bar behind the value for share of total.

@@ -91,7 +91,7 @@ export function HourWeekdayHeatmap({
         aria-busy="true"
         aria-label="Loading hour weekday heatmap"
       >
-        <Skeleton className="w-full h-36 rounded-2xl" />
+        <Skeleton className="w-full h-36 rounded-3xl" />
         <span className="text-xs text-muted font-mono mt-4">
           Computing hourly seasonality matrix...
         </span>

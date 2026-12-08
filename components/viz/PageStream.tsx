@@ -121,7 +121,7 @@ export function PageStream({
         aria-busy="true"
         aria-label="Loading page trajectory streamgraph"
       >
-        <Skeleton className="w-full h-44 rounded-2xl" />
+        <Skeleton className="w-full h-44 rounded-3xl" />
         <span className="text-xs text-muted font-mono mt-4">
           Generating page traffic streamgraph...
         </span>

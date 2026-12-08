@@ -161,7 +161,7 @@ export default function NewSitePage() {
 
               <div
                 data-testid="live-status-indicator"
-                className={`p-4 rounded-2xl border transition-colors duration-150 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+                className={`p-4 rounded-3xl border transition-colors duration-150 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
                   hasReceivedEvent
                     ? "bg-positive/10 border-positive/30 text-white"
                     : "bg-raised border-border text-text"
