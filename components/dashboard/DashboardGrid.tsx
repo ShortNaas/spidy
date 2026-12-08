@@ -3,6 +3,7 @@
 import React from "react";
 import { Card } from "@/components/ui/Card";
 import { Table } from "@/components/ui/Table";
+import { DataDisclosure } from "@/components/ui/DataDisclosure";
 import { KpiStrip } from "@/components/viz/KpiStrip";
 import { GlobeLive, type GlobeMarker } from "@/components/viz/GlobeLive";
 import { PulseLive } from "@/components/viz/PulseLive";
@@ -31,6 +32,28 @@ import {
   FileText,
   Link2,
 } from "lucide-react";
+
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const fmt = (n: number) => n.toLocaleString();
+const viewsColumn = { key: "views", header: "Views", isNumeric: true };
+
+interface FlowRow {
+  from: string;
+  to: string;
+  views: number;
+}
+
+function flowRows(flows?: SankeyData): FlowRow[] {
+  if (!flows) return [];
+  return flows.links
+    .map((l) => ({
+      from: flows.nodes[l.source]?.name ?? "",
+      to: flows.nodes[l.target]?.name ?? "",
+      views: l.value,
+    }))
+    .sort((a, b) => b.views - a.views);
+}
 
 export interface DashboardGridProps {
   kpis?: KpiResult;
@@ -178,6 +201,19 @@ export function DashboardGrid({
             icon={<BarChart2 size={18} />}
           >
             <PageStream data={stream} loading={loading} embedded />
+            {stream.length > 0 && (
+              <DataDisclosure label="Page trajectory">
+                <Table
+                  columns={[
+                    { key: "date", header: "Date" },
+                    { key: "path", header: "Path" },
+                    { ...viewsColumn, render: (r: StreamDataPoint) => fmt(r.views) },
+                  ]}
+                  data={stream}
+                  keyExtractor={(r) => `${r.date}-${r.path}`}
+                />
+              </DataDisclosure>
+            )}
           </Card>
         </div>
 
@@ -225,6 +261,19 @@ export function DashboardGrid({
             icon={<GitFork size={18} />}
           >
             <FlowSankey data={flows} loading={loading} embedded />
+            {flows && flows.links.length > 0 && (
+              <DataDisclosure label="Journey flows">
+                <Table
+                  columns={[
+                    { key: "from", header: "From" },
+                    { key: "to", header: "To" },
+                    { ...viewsColumn, render: (r: FlowRow) => fmt(r.views) },
+                  ]}
+                  data={flowRows(flows)}
+                  keyExtractor={(r, i) => `${r.from}-${r.to}-${i}`}
+                />
+              </DataDisclosure>
+            )}
           </Card>
         </div>
 
@@ -272,6 +321,18 @@ export function DashboardGrid({
             icon={<Calendar size={18} />}
           >
             <CalendarHeatmap data={calendarData} loading={loading} embedded />
+            {calendarData.length > 0 && (
+              <DataDisclosure label="Daily views">
+                <Table
+                  columns={[
+                    { key: "date", header: "Date" },
+                    { ...viewsColumn, render: (r: CalendarDayData) => fmt(r.views) },
+                  ]}
+                  data={[...calendarData].reverse()}
+                  keyExtractor={(r) => r.date}
+                />
+              </DataDisclosure>
+            )}
           </Card>
         </div>
 
@@ -282,6 +343,19 @@ export function DashboardGrid({
             icon={<Clock size={18} />}
           >
             <HourWeekdayHeatmap data={hourWeekdayData} loading={loading} embedded />
+            {hourWeekdayData.length > 0 && (
+              <DataDisclosure label="Views by weekday and hour">
+                <Table
+                  columns={[
+                    { key: "weekday", header: "Day", render: (r: HourWeekdayCell) => WEEKDAYS[r.weekday] },
+                    { key: "hour", header: "Hour", render: (r: HourWeekdayCell) => `${String(r.hour).padStart(2, "0")}:00` },
+                    { ...viewsColumn, render: (r: HourWeekdayCell) => fmt(r.views) },
+                  ]}
+                  data={hourWeekdayData}
+                  keyExtractor={(r) => `${r.weekday}-${r.hour}`}
+                />
+              </DataDisclosure>
+            )}
           </Card>
         </div>
       </section>
