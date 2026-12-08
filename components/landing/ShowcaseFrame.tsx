@@ -23,9 +23,9 @@ export function ShowcaseFrame() {
   return (
     <div className="rounded-4xl bg-surface border border-border p-6 sm:p-10 sheen overflow-hidden">
       <div className="mb-8">
-        <h3 className="font-sans font-semibold text-[24px] sm:text-[32px] text-white tracking-tight">
+        <h2 className="font-sans font-semibold text-[24px] sm:text-[32px] text-white tracking-tight">
           Observed in ember. <span className="text-muted font-normal">Daily activity without surveillance.</span>
-        </h3>
+        </h2>
         <p className="font-sans text-[14px] text-muted mt-2 max-w-xl">
           Continuous 365-day intensity and diurnal rhythm calculated strictly from anonymous daily salted hashes.
         </p>
