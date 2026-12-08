@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useTipDismiss, unlessTouch } from "@/components/viz/useTipDismiss";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens } from "@/lib/theme";
@@ -27,6 +28,7 @@ export function PulseLive({
   embedded = false,
 }: PulseLiveProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const tipRef = useTipDismiss<HTMLDivElement>(hoveredIndex !== null, () => setHoveredIndex(null));
 
   // Normalize 30 minutes of data points
   const points = useMemo(() => {
@@ -85,6 +87,7 @@ export function PulseLive({
           ? `relative flex flex-col justify-between w-full ${className}`
           : `relative flex flex-col justify-between bg-surface border border-border rounded-3xl p-6 sheen overflow-hidden ${className}`
       }
+      ref={tipRef}
       role="region"
       aria-label="Real-time live telemetry pulse"
     >
@@ -124,7 +127,7 @@ export function PulseLive({
           className="w-full h-16 overflow-visible"
           role="img"
           aria-label="Sparkline showing minute-by-minute views for the past 30 minutes"
-          onMouseLeave={() => setHoveredIndex(null)}
+          onPointerLeave={unlessTouch(() => setHoveredIndex(null))}
         >
           {/* Subtle baseline */}
           <line
@@ -157,7 +160,7 @@ export function PulseLive({
               r={8}
               fill="transparent"
               className="cursor-pointer"
-              onMouseEnter={() => setHoveredIndex(idx)}
+              onPointerEnter={() => setHoveredIndex(idx)}
             />
           ))}
 

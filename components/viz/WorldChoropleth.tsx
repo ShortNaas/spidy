@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { geoNaturalEarth1, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import type { ItemCount } from "@/lib/queries";
+import { useTipDismiss, unlessTouch } from "@/components/viz/useTipDismiss";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens } from "@/lib/theme";
@@ -76,6 +77,7 @@ export function WorldChoropleth({
     x: number;
     y: number;
   } | null>(null);
+  const tipRef = useTipDismiss<HTMLDivElement>(hoveredCountry !== null, () => setHoveredCountry(null));
 
   // Load static GeoJSON from /world.geojson
   useEffect(() => {
@@ -176,6 +178,7 @@ export function WorldChoropleth({
           ? `relative flex flex-col w-full ${className}`
           : `relative flex flex-col bg-surface border border-border rounded-3xl p-6 sheen overflow-hidden ${className}`
       }
+      ref={tipRef}
       role="region"
       aria-label="Geographic density choropleth projection"
     >
@@ -257,7 +260,7 @@ export function WorldChoropleth({
                   stroke={isHovered ? tokens.colors.text : tokens.colors.border}
                   strokeWidth={isHovered ? 1.5 : 0.5}
                   className="transition-colors cursor-pointer"
-                  onMouseEnter={(e) => {
+                  onPointerEnter={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
                     setHoveredCountry({
                       name: p.name,
@@ -267,7 +270,7 @@ export function WorldChoropleth({
                       y: rect.top,
                     });
                   }}
-                  onMouseLeave={() => setHoveredCountry(null)}
+                  onPointerLeave={unlessTouch(() => setHoveredCountry(null))}
                 >
                   <title>
                     {`${p.name}: ${p.visitors.toLocaleString()} visitors (${p.views.toLocaleString()} views)`}

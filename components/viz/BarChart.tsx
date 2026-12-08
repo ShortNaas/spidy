@@ -1,5 +1,6 @@
 "use client";
 
+import { useTipDismiss, unlessTouch } from "@/components/viz/useTipDismiss";
 import React, { useMemo, useState } from "react";
 import { tokens } from "@/lib/theme";
 import { useContainerWidth } from "@/components/viz/useContainerWidth";
@@ -34,6 +35,7 @@ export function BarChart({
   embedded = false,
 }: BarChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const tipRef = useTipDismiss<HTMLDivElement>(hoveredIdx !== null, () => setHoveredIdx(null));
   // Lay out at the real width so text and hatch density stay fixed instead of scaling
   const [measureRef, svgWidth] = useContainerWidth<HTMLDivElement>(400);
 
@@ -67,6 +69,7 @@ export function BarChart({
           ? `relative flex flex-col w-full ${className}`
           : `relative flex flex-col bg-surface border border-border rounded-3xl p-6 sheen overflow-hidden ${className}`
       }
+      ref={tipRef}
       role="region"
       aria-label={title || "Bar chart telemetry"}
     >
@@ -170,8 +173,8 @@ export function BarChart({
               <g
                 key={d.label}
                 className="cursor-pointer"
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
+                onPointerEnter={() => setHoveredIdx(idx)}
+                onPointerLeave={unlessTouch(() => setHoveredIdx(null))}
               >
                 {/* Pill-ended bar */}
                 <rect

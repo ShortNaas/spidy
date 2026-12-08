@@ -8,6 +8,7 @@ import {
   type SankeyLink as D3SankeyLink,
 } from "d3-sankey";
 import type { SankeyData, SankeyLink } from "@/lib/queries";
+import { useTipDismiss, unlessTouch } from "@/components/viz/useTipDismiss";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens, sankeyColors } from "@/lib/theme";
@@ -48,6 +49,11 @@ export function FlowSankey({
     x: number;
     y: number;
   } | null>(null);
+  const tipRef = useTipDismiss<HTMLDivElement>(tooltipInfo !== null, () => {
+    setHoveredNode(null);
+    setHoveredLink(null);
+    setTooltipInfo(null);
+  });
 
   const [measureRef, chartWidth] = useContainerWidth<HTMLDivElement>(width);
 
@@ -138,6 +144,7 @@ export function FlowSankey({
           ? `relative flex flex-col w-full ${className}`
           : `relative flex flex-col bg-surface border border-border rounded-3xl p-6 sheen overflow-hidden ${className}`
       }
+      ref={tipRef}
       role="region"
       aria-label="Visitor transition pathways sankey flow"
     >
@@ -201,7 +208,7 @@ export function FlowSankey({
                   strokeWidth={Math.max(2, link.width || 1)}
                   strokeOpacity={isHighlighted ? 0.7 : isDimmed ? 0.1 : 0.3}
                   className="transition-all duration-200 cursor-pointer"
-                  onMouseEnter={(e) => {
+                  onPointerEnter={(e) => {
                     setHoveredLink(idx);
                     const rect = e.currentTarget.getBoundingClientRect();
                     setTooltipInfo({
@@ -211,10 +218,10 @@ export function FlowSankey({
                       y: rect.top,
                     });
                   }}
-                  onMouseLeave={() => {
+                  onPointerLeave={unlessTouch(() => {
                     setHoveredLink(null);
                     setTooltipInfo(null);
-                  }}
+                  })}
                 >
                   <title>{`${sourceNode.name} → ${targetNode.name}: ${link.value} sessions`}</title>
                 </path>
@@ -254,7 +261,7 @@ export function FlowSankey({
                   key={`node-${idx}`}
                   className="cursor-pointer"
                   opacity={isDimmed ? 0.25 : 1}
-                  onMouseEnter={(e) => {
+                  onPointerEnter={(e) => {
                     setHoveredNode(idx);
                     const rect = e.currentTarget.getBoundingClientRect();
                     setTooltipInfo({
@@ -264,10 +271,10 @@ export function FlowSankey({
                       y: rect.top,
                     });
                   }}
-                  onMouseLeave={() => {
+                  onPointerLeave={unlessTouch(() => {
                     setHoveredNode(null);
                     setTooltipInfo(null);
-                  }}
+                  })}
                 >
                   {/* Node body: 12px rounded card */}
                   <rect

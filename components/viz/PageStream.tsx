@@ -5,6 +5,7 @@ import { stack, stackOffsetSilhouette, stackOrderNone, area, curveBasis } from "
 import { scaleLinear, scalePoint } from "d3-scale";
 import type { StreamDataPoint } from "@/lib/queries";
 import { categorical, CATEGORICAL_PALETTE, tokens } from "@/lib/theme";
+import { useTipDismiss, unlessTouch } from "@/components/viz/useTipDismiss";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useContainerWidth } from "@/components/viz/useContainerWidth";
@@ -33,6 +34,10 @@ export function PageStream({
     x: number;
     y: number;
   } | null>(null);
+  const tipRef = useTipDismiss<HTMLDivElement>(tooltipInfo !== null, () => {
+    setHoveredPath(null);
+    setTooltipInfo(null);
+  });
   const [measureRef, chartWidth] = useContainerWidth<HTMLDivElement>(width);
 
   const { paths, dates, series, xScale, areaGenerator } = useMemo(() => {
@@ -153,6 +158,7 @@ export function PageStream({
           ? `relative flex flex-col w-full ${className}`
           : `relative flex flex-col bg-surface border border-border rounded-3xl p-6 sheen overflow-hidden ${className}`
       }
+      ref={tipRef}
       role="region"
       aria-label="Page traffic streamgraph over time"
     >
@@ -260,7 +266,7 @@ export function PageStream({
                 strokeWidth={isHighlighted ? 1.5 : 0.5}
                 strokeOpacity={isHighlighted ? 1 : 0.2}
                 className="transition-all duration-300 cursor-pointer"
-                onMouseEnter={(e) => {
+                onPointerEnter={(e) => {
                   setHoveredPath(pathName);
                   const rect = e.currentTarget.getBoundingClientRect();
                   setTooltipInfo({
@@ -270,10 +276,10 @@ export function PageStream({
                     y: rect.top + 30,
                   });
                 }}
-                onMouseLeave={() => {
+                onPointerLeave={unlessTouch(() => {
                   setHoveredPath(null);
                   setTooltipInfo(null);
-                }}
+                })}
               >
                 <title>{`${pathName}`}</title>
               </path>

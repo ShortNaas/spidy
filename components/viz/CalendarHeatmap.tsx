@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState, useCallback } from "react";
+import { useTipDismiss, unlessTouch } from "@/components/viz/useTipDismiss";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens } from "@/lib/theme";
@@ -55,6 +56,7 @@ export function CalendarHeatmap({
     x: number;
     y: number;
   } | null>(null);
+  const tipRef = useTipDismiss<HTMLDivElement>(hoveredDay !== null, () => setHoveredDay(null));
 
   // Generate 52 weeks (approx 365 days) ending today
   const [measureRef, containerWidth] = useContainerWidth<HTMLDivElement>(MIN_WIDTH);
@@ -162,6 +164,7 @@ export function CalendarHeatmap({
           ? `relative flex flex-col w-full ${className}`
           : `relative flex flex-col bg-surface border border-border rounded-3xl p-6 sheen overflow-hidden ${className}`
       }
+      ref={tipRef}
       role="region"
       aria-label="Annual 12-month activity heatmap"
     >
@@ -297,7 +300,7 @@ export function CalendarHeatmap({
                       }
                       strokeWidth={isHovered ? 1.5 : 0.5}
                       className="transition-colors cursor-pointer"
-                      onMouseEnter={(e) => {
+                      onPointerEnter={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
                         setHoveredDay({
                           date: day.date,
@@ -306,7 +309,7 @@ export function CalendarHeatmap({
                           y: rect.top,
                         });
                       }}
-                      onMouseLeave={() => setHoveredDay(null)}
+                      onPointerLeave={unlessTouch(() => setHoveredDay(null))}
                     >
                       <title>{`${day.date}: ${day.views.toLocaleString()} views`}</title>
                     </rect>

@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import type { HourWeekdayCell } from "@/lib/queries";
+import { useTipDismiss, unlessTouch } from "@/components/viz/useTipDismiss";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens } from "@/lib/theme";
@@ -29,6 +30,7 @@ export function HourWeekdayHeatmap({
     x: number;
     y: number;
   } | null>(null);
+  const tipRef = useTipDismiss<HTMLDivElement>(hoveredCell !== null, () => setHoveredCell(null));
 
   const { grid, maxViews, totalViews } = useMemo(() => {
     // 7 rows x 24 columns
@@ -106,6 +108,7 @@ export function HourWeekdayHeatmap({
           ? `relative flex flex-col w-full ${className}`
           : `relative flex flex-col bg-surface border border-border rounded-3xl p-6 sheen overflow-hidden ${className}`
       }
+      ref={tipRef}
       role="region"
       aria-label="Hourly traffic seasonality matrix"
     >
@@ -168,7 +171,7 @@ export function HourWeekdayHeatmap({
                       <div
                         key={hour}
                         className="h-6 flex-1 rounded-[6px] transition-transform hover:scale-110 hover:ring-1 hover:ring-white cursor-pointer relative"
-                        onMouseEnter={(e) => {
+                        onPointerEnter={(e) => {
                           const rect = e.currentTarget.getBoundingClientRect();
                           setHoveredCell({
                             weekday: dayIndex,
@@ -178,7 +181,7 @@ export function HourWeekdayHeatmap({
                             y: rect.top,
                           });
                         }}
-                        onMouseLeave={() => setHoveredCell(null)}
+                        onPointerLeave={unlessTouch(() => setHoveredCell(null))}
                       >
                         {renderCellContent(views)}
                       </div>
