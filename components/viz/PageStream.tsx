@@ -7,6 +7,7 @@ import type { StreamDataPoint } from "@/lib/queries";
 import { categorical, CATEGORICAL_PALETTE, tokens } from "@/lib/theme";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { useContainerWidth } from "@/components/viz/useContainerWidth";
 
 export interface PageStreamProps {
   data?: StreamDataPoint[];
@@ -32,6 +33,7 @@ export function PageStream({
     x: number;
     y: number;
   } | null>(null);
+  const [measureRef, chartWidth] = useContainerWidth<HTMLDivElement>(width);
 
   const { paths, dates, series, xScale, areaGenerator } = useMemo(() => {
     if (!data.length) {
@@ -87,7 +89,7 @@ export function PageStream({
     }
 
     const margin = { top: 20, right: 20, bottom: 30, left: 20 };
-    const w = width - margin.left - margin.right;
+    const w = chartWidth - margin.left - margin.right;
 
     const x = scalePoint()
       .domain(uniqueDates)
@@ -110,7 +112,7 @@ export function PageStream({
       xScale: x,
       areaGenerator: aGen,
     };
-  }, [data, width, height]);
+  }, [data, chartWidth, height]);
 
   if (loading) {
     return (
@@ -203,10 +205,10 @@ export function PageStream({
         Streamgraph showing relative pageview trends over time for {paths.length} top paths: {paths.join(", ")}.
       </div>
 
-      <div className="w-full overflow-x-auto">
+      <div ref={measureRef} className="w-full">
         <svg
-          viewBox={`0 0 ${width} ${height}`}
-          className="w-full h-auto min-w-[540px]"
+          viewBox={`0 0 ${chartWidth} ${height}`}
+          className="w-full h-auto"
           role="img"
           aria-label="Streamgraph showing relative pageview trends over time for top pages"
         >
