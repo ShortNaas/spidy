@@ -13,7 +13,7 @@ export interface DataDisclosureProps {
 export function DataDisclosure({ label, children }: DataDisclosureProps) {
   return (
     <details className="group/data mt-4 border-t border-border pt-3">
-      <summary className="inline-flex items-center gap-1.5 cursor-pointer list-none rounded-full px-2 py-1 -ml-2 text-[12px] font-sans text-muted hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex items-center gap-1.5 cursor-pointer list-none rounded-full px-2 py-1 text-[12px] font-sans text-muted hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 [&::-webkit-details-marker]:hidden">
         <ChevronRight
           size={14}
           className="transition-transform duration-150 group-open/data:rotate-90"
