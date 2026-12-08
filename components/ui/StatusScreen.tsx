@@ -14,7 +14,7 @@ export interface StatusScreenProps {
  */
 export function StatusScreen({ title, aside, children, actions }: StatusScreenProps) {
   return (
-    <main className="min-h-screen bg-canvas text-text flex flex-col justify-center items-center p-6 relative overflow-hidden font-sans selection:bg-accent/20 selection:text-white">
+    <main className="min-h-screen bg-canvas text-text flex flex-col justify-center items-center p-6 relative overflow-hidden font-sans">
       <div className="absolute inset-0 dotgrid opacity-60 pointer-events-none" aria-hidden="true" />
       <div
         className="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[380px] beam pointer-events-none"

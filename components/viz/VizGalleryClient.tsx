@@ -165,7 +165,7 @@ export function VizGalleryClient() {
   const [loadingToggle, setLoadingToggle] = useState(false);
 
   return (
-    <div className="min-h-screen bg-canvas text-white p-6 md:p-10 font-sans selection:bg-accent/20 selection:text-accent-bright">
+    <div className="min-h-screen bg-canvas text-white p-6 md:p-10 font-sans">
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
         <div>

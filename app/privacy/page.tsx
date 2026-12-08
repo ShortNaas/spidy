@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-canvas text-text flex flex-col font-sans selection:bg-accent/20 selection:text-white">
+    <div className="min-h-screen bg-canvas text-text flex flex-col font-sans">
       {/* Top Navbar */}
       <header className="border-b border-border bg-surface/80 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between">

@@ -57,6 +57,15 @@
   --radius-full: 9999px;
 }
 
+html {
+  color-scheme: dark; /* native scrollbars, form controls and autofill render dark */
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--color-accent) 20%, transparent);
+  color: #ffffff;
+}
+
 html,
 body {
   background-color: var(--color-canvas);

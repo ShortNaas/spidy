@@ -29,7 +29,7 @@ export default async function LandingPage() {
   const isLoggedIn = Boolean(sessionCookie && sessionCookie.length === 64);
 
   return (
-    <div className="relative min-h-screen bg-canvas text-white overflow-x-hidden selection:bg-accent/20 selection:text-accent-bright">
+    <div className="relative min-h-screen bg-canvas text-white overflow-x-hidden">
       {/* 1. Nav: Wordmark left, pill links center, auth right */}
       <header className="sticky top-0 z-40 w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2">
         <nav
