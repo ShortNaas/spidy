@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { DemoDashboardClient } from "@/components/demo/DemoDashboardClient";
 
 export const metadata: Metadata = {
-  title: "Live Interactive Demo · Spidy Analytics",
+  title: "Live demo",
   description:
     "Explore every visualization at full scale on real components with interactive sample telemetry. Cookieless, zero-IP web analytics.",
 };

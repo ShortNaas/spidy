@@ -6,7 +6,7 @@ import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · Spidy Analytics",
+  title: "Privacy policy",
   description:
     "How Spidy handles analytics without cookies, without storing IP addresses, and with total respect for visitor privacy.",
 };

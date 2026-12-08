@@ -20,22 +20,25 @@ export default async function SiteDashboardPage(props: { params: Promise<{ id: s
 
   // Verify site ownership
   const owned = (await sql`
-    SELECT id FROM sites WHERE id = ${id} AND user_id = ${user.id}::uuid;
-  `) as Array<{ id: string }>;
+    SELECT domain FROM sites WHERE id = ${id} AND user_id = ${user.id}::uuid;
+  `) as Array<{ domain: string }>;
 
   if (!owned || owned.length === 0) {
     notFound();
   }
 
   return (
-    <Suspense
-      fallback={
-        <div className="flex items-center justify-center min-h-[400px]">
-          <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
-        </div>
-      }
-    >
-      <DashboardClient siteId={id} />
-    </Suspense>
+    <>
+      <title>{`${owned[0].domain} · Spidy`}</title>
+      <Suspense
+        fallback={
+          <div className="flex items-center justify-center min-h-[400px]">
+            <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+          </div>
+        }
+      >
+        <DashboardClient siteId={id} />
+      </Suspense>
+    </>
   );
 }

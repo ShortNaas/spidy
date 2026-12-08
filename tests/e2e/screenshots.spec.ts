@@ -108,6 +108,22 @@ test.describe("Step 9 Multi-Viewport Screenshots & Motion Verification", () => {
     });
   }
 
+  test("signed-in pages carry their own tab titles", async ({ page, context }) => {
+    test.skip(!sessionToken, "needs DATABASE_URL for a test session");
+    await context.addCookies([
+      { name: "spidy_session", value: sessionToken, domain: "127.0.0.1", path: "/" },
+    ]);
+
+    await page.goto("/dashboard?siteId=spidy-demo");
+    await expect(page).toHaveTitle("Dashboard · Spidy");
+    await page.goto("/dashboard/sites/spidy-demo");
+    await expect(page).toHaveTitle(/^[\w.-]+\.\w+ · Spidy$/); // the site's domain
+    await page.goto("/dashboard/settings");
+    await expect(page).toHaveTitle("Settings · Spidy");
+    await page.goto("/dashboard/sites/new");
+    await expect(page).toHaveTitle("Add a site · Spidy");
+  });
+
   test("verifies prefers-reduced-motion kills animations and globe spin", async ({ page }) => {
     // Emulate reduced motion
     await page.emulateMedia({ reducedMotion: "reduce" });

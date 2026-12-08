@@ -91,6 +91,7 @@ export default function NewSitePage() {
 
   return (
     <div className="max-w-2xl mx-auto py-10 px-4 sm:px-6 font-sans">
+      <title>Add a site · Spidy</title>
       <div className="mb-8">
         <Link
           href="/dashboard"

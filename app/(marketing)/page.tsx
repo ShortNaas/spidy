@@ -10,7 +10,7 @@ import { ShowcaseFrame } from "@/components/landing/ShowcaseFrame";
 import demoData from "@/lib/demo-data.json";
 
 export const metadata = {
-  title: "Spidy · Privacy-First Web Analytics",
+  title: { absolute: "Spidy · Privacy-First Web Analytics" },
   description:
     "Self-hosted, cookieless, privacy-respecting web analytics with visually striking interactive charts. No cookies, zero IP logging, no cookie banners needed.",
   openGraph: {

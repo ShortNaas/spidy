@@ -3,7 +3,8 @@ import { poppins, geistMono } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Spidy · Privacy-First Web Analytics",
+  // Pages set a short title ("Dashboard"); client pages render <title> with the same suffix
+  title: { template: "%s · Spidy", default: "Spidy · Privacy-First Web Analytics" },
   description: "Self-hosted, cookieless, privacy-first web analytics with visually striking interactive telemetry.",
 };
 

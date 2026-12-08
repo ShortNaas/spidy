@@ -5,6 +5,8 @@ import { DashboardClient } from "@/components/dashboard/DashboardClient";
 import { SESSION_COOKIE_NAME, getSessionUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
 
+export const metadata = { title: "Dashboard" };
+
 export const instant = false;
 
 export default async function DashboardOverviewPage(props: {
