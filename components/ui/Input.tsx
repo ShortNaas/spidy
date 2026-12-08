@@ -1,6 +1,6 @@
 "use client";
 
-import React, { forwardRef } from "react";
+import React, { forwardRef, useId } from "react";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -11,7 +11,9 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, hint, icon, className = "", id, ...props }, ref) => {
-    const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
+    const fallbackId = useId();
+    const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : fallbackId);
+    const messageId = error || hint ? `${inputId}-message` : undefined;
 
     return (
       <div className="w-full space-y-1.5 font-sans">
@@ -31,6 +33,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             id={inputId}
             ref={ref}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={messageId}
             className={`w-full bg-subtle border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-muted outline-none transition-all duration-150 ${
               icon ? "pl-10" : ""
             } ${
@@ -43,9 +47,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error ? (
-          <p className="text-[12px] text-danger font-sans leading-none">{error}</p>
+          <p id={messageId} className="text-[12px] text-danger font-sans leading-none">
+            {error}
+          </p>
         ) : hint ? (
-          <p className="text-[12px] text-muted font-sans leading-none">{hint}</p>
+          <p id={messageId} className="text-[12px] text-muted font-sans leading-none">
+            {hint}
+          </p>
         ) : null}
       </div>
     );
