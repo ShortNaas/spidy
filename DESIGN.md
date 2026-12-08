@@ -265,6 +265,9 @@ A slim pill-shaped bar (36px) below the top bar: ring-dot, text "You are viewing
 ### Wordmark
 Text only: `SPIDY`, Poppins 600, 18px, `tracking-[0.12em]`, white. No icon.
 
+### App Icon ("the drop")
+Browser tabs, bookmarks, and home screens only; never placed beside the wordmark. On a 32-unit grid: Canvas `#050505` square (8-unit radius; full-bleed for `apple-icon`, which iOS rounds), a white 2.5-unit silk thread from the top edge to y=15, and an Ember dot (r 6.25) centred at y=19.25. It reads as a spider on its thread without being a mascot. Sources: `app/icon.svg` (master), `app/apple-icon.tsx` (180px PNG), `app/favicon.ico` (16/32/48, rasterised from the SVG).
+
 ### Empty, Loading, Error
 - **Loading:** Raised skeleton blocks with a slow 1.6s sheen sweep.
 - **Empty:** dot-grid backdrop, a muted sentence, a ghost pill "Change range".
