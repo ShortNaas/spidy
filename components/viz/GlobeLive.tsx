@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import createGlobe from "cobe";
+import createGlobe, { type Globe, type Marker } from "cobe";
 
 export interface GlobeMarker {
   lat: number;
@@ -19,6 +19,11 @@ export interface GlobeLiveProps {
   embedded?: boolean;
 }
 
+// Cobe format: location [lat, lon], capped at 50 markers
+function toCobeMarkers(markers: GlobeMarker[]): Marker[] {
+  return markers.slice(0, 50).map((m) => ({ location: [m.lat, m.lon], size: 0.06 }));
+}
+
 export function GlobeLive({
   markers = [],
   loading = false,
@@ -28,6 +33,14 @@ export function GlobeLive({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const phiRef = useRef(0);
   const pointerStartRef = useRef<number | null>(null);
+  const globeRef = useRef<Globe | null>(null);
+  const markersRef = useRef(markers);
+
+  // Push new markers into the existing globe instead of rebuilding the WebGL context
+  useEffect(() => {
+    markersRef.current = markers;
+    globeRef.current?.update({ markers: toCobeMarkers(markers) });
+  }, [markers]);
 
   useEffect(() => {
     if (!canvasRef.current || loading) return;
@@ -40,12 +53,6 @@ export function GlobeLive({
       }
     };
     window.addEventListener("resize", onResize);
-
-    // Map markers into Cobe format: location: [lat, lon], size: 0.05 - 0.08
-    const cobeMarkers = markers.slice(0, 50).map((m) => ({
-      location: [m.lat, m.lon] as [number, number],
-      size: 0.06,
-    }));
 
     // Respect user's motion preferences
     const prefersReducedMotion =
@@ -67,8 +74,9 @@ export function GlobeLive({
       baseColor: [0.15, 0.15, 0.15],
       markerColor: [1, 1, 1], // Live White
       glowColor: [0.08, 0.08, 0.08],
-      markers: cobeMarkers,
+      markers: toCobeMarkers(markersRef.current),
     });
+    globeRef.current = globe;
 
     let animationFrameId: number;
 
@@ -89,9 +97,10 @@ export function GlobeLive({
     return () => {
       cancelAnimationFrame(animationFrameId);
       globe.destroy();
+      globeRef.current = null;
       window.removeEventListener("resize", onResize);
     };
-  }, [markers, loading]);
+  }, [loading]);
 
   if (loading) {
     return (
