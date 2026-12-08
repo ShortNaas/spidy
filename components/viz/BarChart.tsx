@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { tokens } from "@/lib/theme";
+import { useContainerWidth } from "@/components/viz/useContainerWidth";
 
 export interface BarDataPoint {
   label: string;
@@ -33,6 +34,8 @@ export function BarChart({
   embedded = false,
 }: BarChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  // Lay out at the real width so text and hatch density stay fixed instead of scaling
+  const [measureRef, svgWidth] = useContainerWidth<HTMLDivElement>(400);
 
   const { maxVal, peakIdx } = useMemo(() => {
     let max = 1;
@@ -51,7 +54,6 @@ export function BarChart({
   const paddingBottom = 28;
   const paddingTop = 28;
   const chartHeight = height - paddingTop - paddingBottom;
-  const svgWidth = 400;
 
   const barCount = Math.max(1, data.length);
   const totalBarSpace = svgWidth - paddingX * 2;
@@ -94,7 +96,7 @@ export function BarChart({
         Bar chart with {data.length} bars. Peak value: {maxVal} at {data[peakIdx]?.label}.
       </div>
 
-      <div className="w-full overflow-x-auto">
+      <div ref={measureRef} className="w-full">
         <svg
           viewBox={`0 0 ${svgWidth} ${height}`}
           className="w-full h-auto"
@@ -189,9 +191,9 @@ export function BarChart({
                 {isActive && (
                   <g transform={`translate(${x + barWidth / 2}, ${y - 8})`}>
                     <rect
-                      x="-18"
+                      x="-20"
                       y="-18"
-                      width="36"
+                      width="40"
                       height="16"
                       rx="8"
                       fill={tokens.colors.raised}
@@ -202,7 +204,7 @@ export function BarChart({
                       x="0"
                       y="-7"
                       textAnchor="middle"
-                      fontSize="9"
+                      fontSize="10"
                       fontFamily="var(--font-mono, monospace)"
                       fill={tokens.colors.text}
                       fontWeight="500"
