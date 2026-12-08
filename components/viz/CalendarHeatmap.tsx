@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useCallback } from "react";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens } from "@/lib/theme";
@@ -46,6 +46,11 @@ export function CalendarHeatmap({
   } | null>(null);
 
   // Generate 52 weeks (approx 365 days) ending today
+  // On narrow screens the year scrolls horizontally; open it at the most recent weeks
+  const scrollToLatest = useCallback((el: HTMLDivElement | null) => {
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
+
   const { weeks, monthLabels, maxViews } = useMemo(() => {
     const dataMap = new Map<string, number>();
     let max = 1;
@@ -177,7 +182,7 @@ export function CalendarHeatmap({
         12-month calendar heatmap showing daily activity. Total views: {totalViews.toLocaleString()}. Peak daily views: {maxViews.toLocaleString()}.
       </div>
 
-      <div className="w-full overflow-x-auto pb-1">
+      <div ref={scrollToLatest} className="w-full overflow-x-auto pb-1">
         <svg
           viewBox={`0 0 ${weeks.length * (cellSize + cellGap) + 36} ${7 * (cellSize + cellGap) + 24}`}
           className="min-w-[720px] w-full h-auto select-none"
