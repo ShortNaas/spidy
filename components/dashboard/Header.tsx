@@ -79,7 +79,7 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
                 <select
                   value={currentSiteId}
                   onChange={(e) => handleSiteChange(e.target.value)}
-                  className="bg-raised border border-border hover:border-border-hover rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-[12px] font-mono text-white outline-none cursor-pointer appearance-none pr-7 sm:pr-8 max-w-[110px] sm:max-w-none truncate transition-colors duration-150"
+                  className="bg-raised border border-border hover:border-border-hover rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-[12px] font-mono text-white outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-canvas cursor-pointer appearance-none pr-7 sm:pr-8 max-w-[110px] sm:max-w-none truncate transition-colors duration-150"
                   aria-label="Select active site"
                 >
                   {sites.map((s) => (
