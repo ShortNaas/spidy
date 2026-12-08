@@ -68,3 +68,8 @@
 
 - **Decision**: Use `lucide-react` (pinned `1.58.0`) for dashboard and UI icons.
 - **Reason**: Icons need one consistent stroke weight across the app, and unicode glyphs or emoji are not acceptable stand-ins. Icons are imported individually, so only the ones used ship in the bundle; it adds no runtime service or network calls.
+
+### 14. Minified Tracker Build via `esbuild`
+
+- **Decision**: Keep the readable tracker source in `scripts/tracker.src.js` and generate the served `public/a.js` with `esbuild --minify` (pinned `0.28.2`, dev-only) in `prebuild`. `tests/unit/tracker-size.test.ts` fails if the served file exceeds 1 KB, drifts from its source, or no longer matches the byte count quoted on the landing page.
+- **Reason**: The source was served unminified at 1,291 bytes while the landing page claimed 845. Minifying serves 868 bytes, honoring the "under 1 KB" hard constraint for the bytes visitors actually download. `esbuild` was already in the tree via Vitest; pinning it directly makes the build step explicit.

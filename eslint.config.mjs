@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/a.js",
+    "scripts/tracker.src.js",
   ]),
 ]);
 

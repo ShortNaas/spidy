@@ -47,10 +47,10 @@ Unlike minimal analytics tools that sacrifice visual depth for simplicity, Spidy
 
 ## Evidence on Hand
 
-- **Production Tracker**: `public/a.js` (845 bytes minified, zero external dependencies).
+- **Production Tracker**: `public/a.js` (868 bytes minified, zero external dependencies).
 - **Visualization Suite**: 8 production visual components in `components/viz/` (`GlobeLive`, `PulseLive`, `WorldChoropleth`, `FlowSankey`, `PageStream`, `CalendarHeatmap`, `HourWeekdayHeatmap`, `KpiStrip`).
 - **Public Surfaces**: Server-rendered marketing page at `/` and public full-scale demo dashboard at `/demo`.
-- **Automated Test Coverage**: 67 Vitest unit tests and 16 Playwright E2E tests validating privacy constraints, security headers, auth lifecycle, and visual component renders.
+- **Automated Test Coverage**: 38 Vitest unit tests and 15 Playwright E2E tests validating privacy constraints, security headers, auth lifecycle, and visual component renders.
 - **Synthetic Dataset**: 365-day diurnal/seasonal seed dataset (`scripts/seed.ts` and `lib/demo-data.json`).
 - **Absences**: No fake customer logos, fabricated testimonials, or artificial pricing tiers.
 

@@ -14,7 +14,7 @@ Spidy was architected from the ground up to respect user sovereignty and comply 
 2. **Never Stores Raw IPs**: IP addresses are used solely in-memory to compute a salted daily hash: `sha256(SALT + utcDate + ip + ua).slice(0, 16)`. Hashes rotate automatically at 00:00:00 UTC, preventing cross-day visitor linkage.
 3. **Query & Hash Stripping**: Query parameters (`?utm_source=...`) and hash fragments (`#section`) are stripped before storage to prevent accidental ingestion of personal data. Referrers are sanitized to hostnames only.
 4. **Honors Do Not Track (DNT)**: If `navigator.doNotTrack === '1'`, the tracking script silently terminates and transmits zero network packets.
-5. **Ultra-Lightweight (< 1 KB)**: Minified tracker script is ~850 bytes, with no external dependencies or render-blocking overhead.
+5. **Ultra-Lightweight (< 1 KB)**: Minified tracker script is 868 bytes, with no external dependencies or render-blocking overhead.
 6. **Isolated Auth**: Dashboard requires password authentication via signed `httpOnly` session cookies. The collector endpoint remains fast and public.
 7. **Zero Third-Party Services**: No external CDNs, fonts, or tracking beacons. All charts and projections render natively via D3 and WebGL.
 
