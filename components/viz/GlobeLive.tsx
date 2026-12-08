@@ -62,9 +62,10 @@ export function GlobeLive({
     // Cobe WebGL globe configuration per DESIGN.md:
     // Pure neutral gray landmass [0.15, 0.15, 0.15], white live blips [1, 1, 1]
     const globe = createGlobe(canvasRef.current, {
-      devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
+      // cobe sizes the canvas buffer as width * devicePixelRatio, so pass CSS pixels here
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      width,
+      height: width,
       phi: phiRef.current,
       theta: 0.25,
       dark: 1,
@@ -89,7 +90,7 @@ export function GlobeLive({
         phiRef.current += 0.003;
       }
       if (phiRef.current !== drawnPhi || width !== drawnWidth) {
-        globe.update({ phi: phiRef.current, width: width * 2, height: width * 2 });
+        globe.update({ phi: phiRef.current, width, height: width });
         drawnPhi = phiRef.current;
         drawnWidth = width;
       }
