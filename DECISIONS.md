@@ -63,3 +63,8 @@
 - **Reason**: Logged-in users view real data on the real dashboard, and visitors view visualizations on `/demo`. The gallery was only a dev preview and should not be exposed in production.
 
 
+
+### 13. `lucide-react` for UI Icons
+
+- **Decision**: Use `lucide-react` (pinned `1.58.0`) for dashboard and UI icons.
+- **Reason**: Icons need one consistent stroke weight across the app, and unicode glyphs or emoji are not acceptable stand-ins. Icons are imported individually, so only the ones used ship in the bundle; it adds no runtime service or network calls.
