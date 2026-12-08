@@ -4,6 +4,17 @@ import React, { useMemo, useState, useCallback } from "react";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens } from "@/lib/theme";
+import { useContainerWidth } from "@/components/viz/useContainerWidth";
+
+const MIN_WIDTH = 720; // below this the year scrolls instead of shrinking further
+const LABEL_COL = 30; // viewBox units reserved for the pinned weekday labels
+const cellSize = 12;
+const cellGap = 3;
+const WEEKDAY_ROWS: Array<[number, string]> = [
+  [1, "Mon"],
+  [3, "Wed"],
+  [5, "Fri"],
+];
 
 export interface CalendarDayData {
   date: string; // YYYY-MM-DD
@@ -46,6 +57,8 @@ export function CalendarHeatmap({
   } | null>(null);
 
   // Generate 52 weeks (approx 365 days) ending today
+  const [measureRef, containerWidth] = useContainerWidth<HTMLDivElement>(MIN_WIDTH);
+
   // On narrow screens the year scrolls horizontally; open it at the most recent weeks
   const scrollToLatest = useCallback((el: HTMLDivElement | null) => {
     if (el) el.scrollLeft = el.scrollWidth;
@@ -107,6 +120,12 @@ export function CalendarHeatmap({
     return { weeks: weeksArray, monthLabels: monthsArray, maxViews: max };
   }, [data]);
 
+  // One scale for both SVGs: fill the card, but never shrink below MIN_WIDTH (then scroll)
+  const viewWidth = weeks.length * (cellSize + cellGap) + 36;
+  const viewHeight = 7 * (cellSize + cellGap) + 24;
+  const scale = Math.max(containerWidth, MIN_WIDTH) / viewWidth;
+  const labelFont = 10 / scale; // renders at a true 10px
+
   // Ember volume ramp: empty, hatched light (35%), hatched dense (75%), solid mid, solid full
   function getCellFill(views: number): string {
     if (views === 0) return tokens.colors.raised;
@@ -134,8 +153,6 @@ export function CalendarHeatmap({
     );
   }
 
-  const cellSize = 12;
-  const cellGap = 3;
   const totalViews = data.reduce((sum, d) => sum + d.views, 0);
 
   return (
@@ -182,10 +199,36 @@ export function CalendarHeatmap({
         12-month calendar heatmap showing daily activity. Total views: {totalViews.toLocaleString()}. Peak daily views: {maxViews.toLocaleString()}.
       </div>
 
-      <div ref={scrollToLatest} className="w-full overflow-x-auto pb-1">
+      <div ref={measureRef} className="w-full flex">
+        {/* Weekday labels stay pinned while the year scrolls */}
         <svg
-          viewBox={`0 0 ${weeks.length * (cellSize + cellGap) + 36} ${7 * (cellSize + cellGap) + 24}`}
-          className="min-w-[720px] w-full h-auto select-none"
+          width={LABEL_COL * scale}
+          height={viewHeight * scale}
+          viewBox={`0 0 ${LABEL_COL} ${viewHeight}`}
+          className="shrink-0 select-none"
+          aria-hidden="true"
+        >
+          {WEEKDAY_ROWS.map(([row, name]) => (
+            <text
+              key={name}
+              x={0}
+              y={20 + row * (cellSize + cellGap) + cellSize / 2}
+              dy="0.35em"
+              fontSize={labelFont}
+              fontFamily="var(--font-mono, monospace)"
+              fill={tokens.colors.muted}
+            >
+              {name}
+            </text>
+          ))}
+        </svg>
+
+        <div ref={scrollToLatest} className="flex-1 min-w-0 overflow-x-auto pb-1">
+        <svg
+          width={(viewWidth - LABEL_COL) * scale}
+          height={viewHeight * scale}
+          viewBox={`${LABEL_COL} 0 ${viewWidth - LABEL_COL} ${viewHeight}`}
+          className="block select-none"
           role="img"
           aria-label="Calendar heatmap showing daily pageview intensity across 12 months"
         >
@@ -219,44 +262,13 @@ export function CalendarHeatmap({
                 key={`m-${idx}`}
                 x={m.weekIndex * (cellSize + cellGap)}
                 y={0}
-                fontSize={10}
+                fontSize={labelFont}
                 fontFamily="var(--font-mono, monospace)"
                 fill={tokens.colors.muted}
               >
                 {m.label}
               </text>
             ))}
-          </g>
-
-          {/* Weekday labels */}
-          <g transform="translate(0, 24)">
-            <text
-              x={0}
-              y={1 * (cellSize + cellGap) + 10}
-              fontSize={10}
-              fontFamily="var(--font-mono, monospace)"
-              fill={tokens.colors.muted}
-            >
-              Mon
-            </text>
-            <text
-              x={0}
-              y={3 * (cellSize + cellGap) + 10}
-              fontSize={10}
-              fontFamily="var(--font-mono, monospace)"
-              fill={tokens.colors.muted}
-            >
-              Wed
-            </text>
-            <text
-              x={0}
-              y={5 * (cellSize + cellGap) + 10}
-              fontSize={10}
-              fontFamily="var(--font-mono, monospace)"
-              fill={tokens.colors.muted}
-            >
-              Fri
-            </text>
           </g>
 
           {/* 6px-radius cells in Ember volume ramp */}
@@ -304,6 +316,7 @@ export function CalendarHeatmap({
             ))}
           </g>
         </svg>
+        </div>
       </div>
 
       {/* Shared Tooltip */}
