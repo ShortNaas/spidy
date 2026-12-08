@@ -88,6 +88,9 @@ export function CalendarHeatmap({
         const weekIndex = weeksArray.length;
         const currentMonth = d.getUTCMonth();
         if (currentMonth !== lastMonth) {
+          // A partial first month leaves no room for its label; let the next month replace it
+          const prev = monthsArray[monthsArray.length - 1];
+          if (prev && weekIndex - prev.weekIndex < 3) monthsArray.pop();
           monthsArray.push({ label: MONTH_NAMES[currentMonth], weekIndex });
           lastMonth = currentMonth;
         }
@@ -211,7 +214,7 @@ export function CalendarHeatmap({
                 key={`m-${idx}`}
                 x={m.weekIndex * (cellSize + cellGap)}
                 y={0}
-                fontSize={9}
+                fontSize={10}
                 fontFamily="var(--font-mono, monospace)"
                 fill={tokens.colors.muted}
               >
@@ -224,8 +227,8 @@ export function CalendarHeatmap({
           <g transform="translate(0, 24)">
             <text
               x={0}
-              y={1 * (cellSize + cellGap) + 9}
-              fontSize={8}
+              y={1 * (cellSize + cellGap) + 10}
+              fontSize={10}
               fontFamily="var(--font-mono, monospace)"
               fill={tokens.colors.muted}
             >
@@ -233,8 +236,8 @@ export function CalendarHeatmap({
             </text>
             <text
               x={0}
-              y={3 * (cellSize + cellGap) + 9}
-              fontSize={8}
+              y={3 * (cellSize + cellGap) + 10}
+              fontSize={10}
               fontFamily="var(--font-mono, monospace)"
               fill={tokens.colors.muted}
             >
@@ -242,8 +245,8 @@ export function CalendarHeatmap({
             </text>
             <text
               x={0}
-              y={5 * (cellSize + cellGap) + 9}
-              fontSize={8}
+              y={5 * (cellSize + cellGap) + 10}
+              fontSize={10}
               fontFamily="var(--font-mono, monospace)"
               fill={tokens.colors.muted}
             >
