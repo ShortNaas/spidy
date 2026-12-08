@@ -90,6 +90,8 @@ export function DashboardGrid({
 
   return (
     <div className="space-y-6">
+      <h1 className="sr-only">Analytics dashboard</h1>
+
       {/* 1. Top KPI Horizon Strip (4 columns) */}
       <section>
         <KpiStrip data={kpis} loading={loading} />
