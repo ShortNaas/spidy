@@ -11,6 +11,7 @@ import type { SankeyData, SankeyLink } from "@/lib/queries";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { tokens, sankeyColors } from "@/lib/theme";
+import { useContainerWidth } from "@/components/viz/useContainerWidth";
 
 export interface FlowSankeyProps {
   data?: SankeyData;
@@ -48,8 +49,14 @@ export function FlowSankey({
     y: number;
   } | null>(null);
 
-  const margin = { top: 28, right: 110, bottom: 20, left: 110 };
-  const innerWidth = width - margin.left - margin.right;
+  const [measureRef, chartWidth] = useContainerWidth<HTMLDivElement>(width);
+
+  // Below 480px there is no room for side label gutters: labels move above their nodes
+  const narrow = chartWidth < 480;
+  const margin = narrow
+    ? { top: 28, right: 4, bottom: 20, left: 4 }
+    : { top: 28, right: 128, bottom: 20, left: 128 }; // fits a 17-char label at 11px mono
+  const innerWidth = chartWidth - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
   // Compute Sankey layout with d3-sankey
@@ -163,9 +170,9 @@ export function FlowSankey({
         Sankey diagram displaying {layout.nodes.length} stages and {layout.links.length} transition pathways connecting incoming referrers, landing pages, and subsequent pages.
       </div>
 
-      <div className="w-full overflow-x-auto">
+      <div ref={measureRef} className="w-full">
         <svg
-          viewBox={`0 0 ${width} ${height}`}
+          viewBox={`0 0 ${chartWidth} ${height}`}
           className="w-full h-auto max-h-[420px]"
           role="img"
           aria-label="Sankey diagram showing visitor transitions from referrers through landing pages to next pages"
@@ -285,18 +292,30 @@ export function FlowSankey({
                   />
 
                   {/* Node Label */}
-                  <text
-                    x={isLeftAligned ? x0 - 8 : x1 + 8}
-                    y={(y0 + y1) / 2}
-                    dy="0.35em"
-                    textAnchor={isLeftAligned ? "end" : "start"}
-                    fontSize={11}
-                    fontFamily="var(--font-mono, monospace)"
-                    fill={isHighlighted ? tokens.colors.text : tokens.colors.muted}
-                    className="select-none pointer-events-none transition-colors duration-200"
-                  >
-                    {node.name.length > 18 ? `${node.name.slice(0, 16)}…` : node.name}
-                  </text>
+                  {narrow ? (
+                    <NarrowLabel
+                      name={node.name}
+                      category={node.category}
+                      x0={x0}
+                      x1={x1}
+                      y0={y0}
+                      innerWidth={innerWidth}
+                      highlighted={isHighlighted}
+                    />
+                  ) : (
+                    <text
+                      x={isLeftAligned ? x0 - 8 : x1 + 8}
+                      y={(y0 + y1) / 2}
+                      dy="0.35em"
+                      textAnchor={isLeftAligned ? "end" : "start"}
+                      fontSize={11}
+                      fontFamily="var(--font-mono, monospace)"
+                      fill={isHighlighted ? tokens.colors.text : tokens.colors.muted}
+                      className="select-none pointer-events-none transition-colors duration-200"
+                    >
+                      {node.name.length > 18 ? `${node.name.slice(0, 16)}…` : node.name}
+                    </text>
+                  )}
                   <title>{`${node.name} (${node.value} sessions)`}</title>
                 </g>
               );
@@ -319,6 +338,49 @@ export function FlowSankey({
         </div>
       )}
     </div>
+  );
+}
+
+const MONO_CHAR_PX = 6.6; // Geist Mono advance width at 11px
+
+function truncate(name: string, maxChars: number): string {
+  return name.length > maxChars ? `${name.slice(0, Math.max(1, maxChars - 1))}…` : name;
+}
+
+interface NarrowLabelProps {
+  name: string;
+  category: "referrer" | "landing" | "next";
+  x0: number;
+  x1: number;
+  y0: number;
+  innerWidth: number;
+  highlighted: boolean;
+}
+
+/**
+ * Phone layout: label sits in the gap above its node. Referrer and landing labels
+ * run right from the node, next-page labels run left; landing and next share the
+ * space between their columns, so each gets half of it.
+ */
+function NarrowLabel({ name, category, x0, x1, y0, innerWidth, highlighted }: NarrowLabelProps) {
+  const isLast = category === "next";
+  const space = category === "referrer" ? innerWidth / 2 - 12 : innerWidth / 4 - 4;
+  return (
+    <text
+      x={isLast ? x1 : x0}
+      y={y0 - 5}
+      textAnchor={isLast ? "end" : "start"}
+      fontSize={11}
+      fontFamily="var(--font-mono, monospace)"
+      fill={highlighted ? tokens.colors.text : tokens.colors.muted}
+      stroke={tokens.colors.surface}
+      strokeWidth={3}
+      strokeLinejoin="round"
+      paintOrder="stroke"
+      className="select-none pointer-events-none transition-colors duration-200"
+    >
+      {truncate(name, Math.floor(space / MONO_CHAR_PX))}
+    </text>
   );
 }
 
