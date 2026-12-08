@@ -6,7 +6,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { Tabs } from "@/components/ui/Tabs";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { Search, Settings, LogOut, Code, Plus, ChevronDown } from "lucide-react";
+import { Settings, LogOut, Code, Plus, ChevronDown } from "lucide-react";
 import { EmbedSnippetModal } from "@/components/dashboard/EmbedSnippetModal";
 
 export interface HeaderProps {
@@ -108,12 +108,8 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
           />
         </div>
 
-        {/* Right: 40px Circle Buttons (Search, Embed, Settings, Avatar/Logout) */}
+        {/* Right: 40px Circle Buttons (Embed, Settings, Logout) */}
         <div className="flex items-center gap-2">
-          <Button variant="icon" title="Search telemetry" aria-label="Search telemetry">
-            <Search size={16} />
-          </Button>
-
           {!isDemo && currentSiteId && (
             <Button
               ref={codeBtnRef}
