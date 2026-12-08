@@ -89,7 +89,7 @@ export function KpiCard({
       </div>
 
       {subtext && (
-        <span className="relative z-10 font-mono text-[11px] text-faint mt-3 block leading-tight">
+        <span className="relative z-10 font-mono text-[11px] text-muted mt-3 block leading-tight">
           {subtext}
         </span>
       )}

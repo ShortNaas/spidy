@@ -100,7 +100,7 @@ export function PulseLive({
           <div className="text-[36px] font-mono font-medium tabular-nums text-white tracking-tight leading-none">
             {activeVisitors.toLocaleString()}
           </div>
-          <div className="text-[11px] font-mono text-faint mt-1.5">visitors in last 5 min</div>
+          <div className="text-[11px] font-mono text-muted mt-1.5">visitors in last 5 min</div>
         </div>
 
         <div className="text-right">
@@ -108,7 +108,7 @@ export function PulseLive({
           <div className="text-xl font-mono font-semibold tabular-nums text-white mt-0.5">
             {totalViews.toLocaleString()}
           </div>
-          <div className="text-[11px] font-mono text-faint mt-1">total views</div>
+          <div className="text-[11px] font-mono text-muted mt-1">total views</div>
         </div>
       </div>
 
@@ -223,7 +223,7 @@ export function PulseLive({
           </div>
         )}
 
-        <div className="flex justify-between items-center text-[10px] font-mono text-faint mt-1.5">
+        <div className="flex justify-between items-center text-[10px] font-mono text-muted mt-1.5">
           <span>30m ago</span>
           <span>15m ago</span>
           <span>Just now</span>

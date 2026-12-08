@@ -146,7 +146,7 @@ export function HourWeekdayHeatmap({
             {HOURS.map((h) => (
               <div
                 key={h}
-                className="flex-1 text-center text-[9px] font-mono text-faint select-none"
+                className="flex-1 text-center text-[9px] font-mono text-muted select-none"
               >
                 {h % 3 === 0 ? `${h.toString().padStart(2, "0")}` : "·"}
               </div>

@@ -227,7 +227,7 @@ export function CalendarHeatmap({
               y={1 * (cellSize + cellGap) + 9}
               fontSize={8}
               fontFamily="var(--font-mono, monospace)"
-              fill={tokens.colors.faint}
+              fill={tokens.colors.muted}
             >
               Mon
             </text>
@@ -236,7 +236,7 @@ export function CalendarHeatmap({
               y={3 * (cellSize + cellGap) + 9}
               fontSize={8}
               fontFamily="var(--font-mono, monospace)"
-              fill={tokens.colors.faint}
+              fill={tokens.colors.muted}
             >
               Wed
             </text>
@@ -245,7 +245,7 @@ export function CalendarHeatmap({
               y={5 * (cellSize + cellGap) + 9}
               fontSize={8}
               fontFamily="var(--font-mono, monospace)"
-              fill={tokens.colors.faint}
+              fill={tokens.colors.muted}
             >
               Fri
             </text>

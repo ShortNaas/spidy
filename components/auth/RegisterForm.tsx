@@ -126,7 +126,7 @@ export function RegisterForm() {
           </form>
         </div>
 
-        <div className="mt-8 text-center text-[12px] text-faint font-mono">
+        <div className="mt-8 text-center text-[12px] text-muted font-mono">
           Cookieless · Privacy-First · Zero Fingerprinting
         </div>
       </div>

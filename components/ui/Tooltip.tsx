@@ -29,7 +29,7 @@ export function Tooltip({
         {value}
       </div>
       {subtext && (
-        <div className="font-mono text-[10px] text-faint mt-1 leading-tight">
+        <div className="font-mono text-[10px] text-muted mt-1 leading-tight">
           {subtext}
         </div>
       )}

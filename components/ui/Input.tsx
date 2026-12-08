@@ -31,7 +31,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             id={inputId}
             ref={ref}
-            className={`w-full bg-subtle border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-faint outline-none transition-all duration-150 ${
+            className={`w-full bg-subtle border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-muted outline-none transition-all duration-150 ${
               icon ? "pl-10" : ""
             } ${
               error

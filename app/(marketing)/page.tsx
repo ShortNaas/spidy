@@ -275,7 +275,7 @@ export default async function LandingPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <Wordmark href="/" />
-            <span className="text-faint font-mono text-[11px]">· Cookieless Web Analytics</span>
+            <span className="text-muted font-mono text-[11px]">· Cookieless Web Analytics</span>
           </div>
 
           <div className="flex items-center gap-6 font-mono text-[12px]">
