@@ -163,7 +163,7 @@ export function PageStream({
         )}
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+        <div role="group" aria-label="Highlight a page" className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
           {paths.map((p, idx) => {
             const item = palette[idx % palette.length] || CATEGORICAL_PALETTE[idx % 8];
             const isHovered = hoveredPath === p;
@@ -171,15 +171,20 @@ export function PageStream({
               <button
                 key={p}
                 type="button"
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+                aria-pressed={isHovered}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                   isHovered
                     ? "bg-white text-canvas border-white font-medium"
                     : "bg-raised border-border text-muted hover:text-white hover:border-border-hover"
                 }`}
                 onMouseEnter={() => setHoveredPath(p)}
                 onMouseLeave={() => setHoveredPath(null)}
+                onFocus={() => setHoveredPath(p)}
+                onBlur={() => setHoveredPath(null)}
+                onClick={() => setHoveredPath(isHovered ? null : p)}
               >
                 <span
+                  aria-hidden="true"
                   className="w-2 h-2 rounded-full inline-block"
                   style={{
                     backgroundColor: item.color,
