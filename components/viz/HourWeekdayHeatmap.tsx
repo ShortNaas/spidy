@@ -140,9 +140,9 @@ export function HourWeekdayHeatmap({
       </div>
 
       <div className="w-full overflow-x-auto pb-1">
-        <div className="min-w-[600px]">
+        <div className="min-w-[280px]">
           {/* Hour column labels */}
-          <div className="flex pl-10 mb-1.5">
+          <div className="flex gap-0.5 pl-[42px] mb-1.5">
             {HOURS.map((h) => (
               <div
                 key={h}
@@ -161,7 +161,7 @@ export function HourWeekdayHeatmap({
                   {dayName}
                 </span>
 
-                <div className="flex-1 flex gap-1.5">
+                <div className="flex-1 flex gap-0.5">
                   {HOURS.map((hour) => {
                     const views = grid[dayIndex][hour];
                     return (
