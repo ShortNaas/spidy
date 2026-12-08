@@ -160,6 +160,7 @@ export function PulseLive({
               r={8}
               fill="transparent"
               className="cursor-pointer"
+              data-tip
               onPointerEnter={() => setHoveredIndex(idx)}
             />
           ))}

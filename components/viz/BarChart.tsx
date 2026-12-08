@@ -173,6 +173,7 @@ export function BarChart({
               <g
                 key={d.label}
                 className="cursor-pointer"
+                data-tip
                 onPointerEnter={() => setHoveredIdx(idx)}
                 onPointerLeave={unlessTouch(() => setHoveredIdx(null))}
               >

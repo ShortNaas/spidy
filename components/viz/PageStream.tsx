@@ -266,6 +266,7 @@ export function PageStream({
                 strokeWidth={isHighlighted ? 1.5 : 0.5}
                 strokeOpacity={isHighlighted ? 1 : 0.2}
                 className="transition-all duration-300 cursor-pointer"
+                data-tip
                 onPointerEnter={(e) => {
                   setHoveredPath(pathName);
                   const rect = e.currentTarget.getBoundingClientRect();

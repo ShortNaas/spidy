@@ -171,6 +171,7 @@ export function HourWeekdayHeatmap({
                       <div
                         key={hour}
                         className="h-6 flex-1 rounded-[6px] transition-transform hover:scale-110 hover:ring-1 hover:ring-white cursor-pointer relative"
+                        data-tip
                         onPointerEnter={(e) => {
                           const rect = e.currentTarget.getBoundingClientRect();
                           setHoveredCell({

@@ -260,6 +260,7 @@ export function WorldChoropleth({
                   stroke={isHovered ? tokens.colors.text : tokens.colors.border}
                   strokeWidth={isHovered ? 1.5 : 0.5}
                   className="transition-colors cursor-pointer"
+                  data-tip
                   onPointerEnter={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
                     setHoveredCountry({

@@ -21,6 +21,7 @@ export function Tooltip({
 }: TooltipProps) {
   return (
     <div
+      role="tooltip"
       style={style}
       className={`pointer-events-none z-50 bg-raised border border-border-hover rounded-xl px-3 py-2 shadow-2xl transition-all duration-150 backdrop-blur-md ${className}`}
     >

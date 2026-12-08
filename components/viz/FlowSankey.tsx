@@ -208,6 +208,7 @@ export function FlowSankey({
                   strokeWidth={Math.max(2, link.width || 1)}
                   strokeOpacity={isHighlighted ? 0.7 : isDimmed ? 0.1 : 0.3}
                   className="transition-all duration-200 cursor-pointer"
+                  data-tip
                   onPointerEnter={(e) => {
                     setHoveredLink(idx);
                     const rect = e.currentTarget.getBoundingClientRect();
@@ -261,6 +262,7 @@ export function FlowSankey({
                   key={`node-${idx}`}
                   className="cursor-pointer"
                   opacity={isDimmed ? 0.25 : 1}
+                  data-tip
                   onPointerEnter={(e) => {
                     setHoveredNode(idx);
                     const rect = e.currentTarget.getBoundingClientRect();

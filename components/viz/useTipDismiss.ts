@@ -11,8 +11,8 @@ export function unlessTouch(fn: () => void) {
 }
 
 /**
- * Closes a chart tooltip on a tap outside the chart or on any scroll, since the
- * fixed-position tooltips would otherwise float at stale coordinates.
+ * Closes a chart tooltip on a tap anywhere but this chart's data-tip marks, or on
+ * any scroll, since the fixed-position tooltips would otherwise float at stale coordinates.
  * Returns a ref for the chart's root element.
  */
 export function useTipDismiss<T extends HTMLElement>(active: boolean, clear: () => void) {
@@ -26,8 +26,10 @@ export function useTipDismiss<T extends HTMLElement>(active: boolean, clear: () 
   useEffect(() => {
     if (!active) return;
     const dismiss = () => clearRef.current();
+    // A tap on one of this chart's data-tip marks retargets the tooltip; anything else closes it
     const onPointerDown = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) dismiss();
+      const mark = (e.target as Element).closest?.("[data-tip]");
+      if (!mark || !rootRef.current?.contains(mark)) dismiss();
     };
     window.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("scroll", dismiss, { capture: true, passive: true });

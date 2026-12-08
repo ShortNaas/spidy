@@ -300,6 +300,7 @@ export function CalendarHeatmap({
                       }
                       strokeWidth={isHovered ? 1.5 : 0.5}
                       className="transition-colors cursor-pointer"
+                      data-tip
                       onPointerEnter={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
                         setHoveredDay({
