@@ -108,6 +108,7 @@ export default function DevUiGalleryPage() {
             ]}
             activeTab="7d"
             onChange={() => {}}
+            label="Date range"
           />
         </div>
       </section>

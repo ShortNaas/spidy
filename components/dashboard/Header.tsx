@@ -105,6 +105,7 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
             tabs={DATE_PRESETS}
             activeTab={currentRange}
             onChange={(val) => updateQuery("range", val)}
+            label="Date range"
           />
         </div>
 

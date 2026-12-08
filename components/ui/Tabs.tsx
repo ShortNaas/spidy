@@ -11,6 +11,7 @@ export interface TabsProps {
   tabs: TabItem[];
   activeTab: string;
   onChange: (id: string) => void;
+  label: string; // names the group for assistive tech, e.g. "Date range"
   className?: string;
   size?: "sm" | "md";
 }
@@ -19,6 +20,7 @@ export function Tabs({
   tabs,
   activeTab,
   onChange,
+  label,
   className = "",
   size = "md",
 }: TabsProps) {
@@ -26,7 +28,8 @@ export function Tabs({
 
   return (
     <div
-      role="tablist"
+      role="group"
+      aria-label={label}
       className={`inline-flex items-center p-1 bg-subtle border border-border rounded-full gap-1 select-none ${className}`}
     >
       {tabs.map((tab) => {
@@ -34,8 +37,7 @@ export function Tabs({
         return (
           <button
             key={tab.id}
-            role="tab"
-            aria-selected={isActive}
+            aria-pressed={isActive}
             type="button"
             onClick={() => onChange(tab.id)}
             className={`rounded-full font-sans font-medium transition-all duration-150 outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${padClass} ${
