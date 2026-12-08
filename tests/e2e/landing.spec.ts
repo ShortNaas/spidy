@@ -50,4 +50,14 @@ test.describe("Landing Page", () => {
     await page.getByRole("link", { name: "Get started" }).first().click();
     await expect(page).toHaveURL(/\/register/);
   });
+
+  test("unknown URLs get the on-brand 404 with a way back", async ({ page }) => {
+    const response = await page.goto("/this-page-does-not-exist");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Page not found.");
+    const bg = await page.evaluate(() => getComputedStyle(document.querySelector("main")!).backgroundColor);
+    expect(bg).toBe("rgb(5, 5, 5)");
+    await expect(page.getByRole("link", { name: "Go to dashboard" })).toHaveAttribute("href", "/dashboard");
+    await expect(page.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+  });
 });
