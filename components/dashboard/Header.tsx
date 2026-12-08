@@ -64,7 +64,7 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
 
   return (
     <header className="border-b border-border bg-surface/80 backdrop-blur-md sticky top-0 z-40 transition-colors duration-150">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-0 md:h-[72px] flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 gap-y-3">
         {/* Left: Wordmark & Site Switcher */}
         <div className="flex items-center gap-4 min-w-0">
           <Wordmark href={isDemo ? "/demo" : "/dashboard"} />
@@ -99,8 +99,8 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
           )}
         </div>
 
-        {/* Center: Range Presets Tabs (Floating Pill Group) */}
-        <div className="flex justify-center">
+        {/* Center: Range Presets Tabs (own row below md) */}
+        <div className="order-last md:order-none w-full md:w-auto flex justify-center">
           <Tabs
             tabs={DATE_PRESETS}
             activeTab={currentRange}

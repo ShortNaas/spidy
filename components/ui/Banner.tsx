@@ -24,14 +24,14 @@ export function Banner({
 }: BannerProps) {
   return (
     <div
-      className={`h-9 px-4 rounded-full bg-surface border border-border flex items-center justify-between gap-3 text-[13px] font-sans select-none ${className}`}
+      className={`min-h-9 py-1 px-4 rounded-full bg-surface border border-border flex items-center justify-between gap-3 text-[13px] font-sans select-none ${className}`}
     >
-      <div className="flex items-center gap-2 text-white">
+      <div className="flex items-center gap-2 text-white min-w-0">
         <span className="w-2 h-2 rounded-full border border-white/70 shrink-0" aria-hidden="true" />
         <span>{text}</span>
       </div>
 
-      <div>
+      <div className="shrink-0 whitespace-nowrap">
         <Button
           variant="accent"
           size="sm"
