@@ -1,4 +1,5 @@
 import React from "react";
+import { X } from "lucide-react";
 
 export interface ChipProps {
   children: React.ReactNode;
@@ -6,6 +7,7 @@ export interface ChipProps {
   size?: "sm" | "md";
   dot?: boolean;
   onRemove?: () => void;
+  removeLabel?: string; // names what is removed, e.g. "Remove country filter: US"
   className?: string;
 }
 
@@ -15,6 +17,7 @@ export function Chip({
   size = "md",
   dot = false,
   onRemove,
+  removeLabel = "Remove",
   className = "",
 }: ChipProps) {
   let styleClasses = "bg-raised border border-border text-white";
@@ -38,7 +41,7 @@ export function Chip({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-mono font-medium select-none ${styleClasses} ${padClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full font-mono font-medium whitespace-nowrap select-none ${styleClasses} ${padClass} ${className}`}
     >
       {dot && (
         <span className={`w-1.5 h-1.5 rounded-full ${dotColor} shrink-0`} aria-hidden="true" />
@@ -48,10 +51,10 @@ export function Chip({
         <button
           type="button"
           onClick={onRemove}
-          className="ml-0.5 hover:text-white cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
-          aria-label="Remove filter"
+          className="-my-1 -mr-2 w-6 h-6 inline-flex items-center justify-center rounded-full cursor-pointer opacity-70 hover:opacity-100 hover:text-white outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white transition-opacity"
+          aria-label={removeLabel}
         >
-          ×
+          <X size={12} aria-hidden="true" />
         </button>
       )}
     </span>

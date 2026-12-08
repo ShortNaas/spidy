@@ -144,12 +144,7 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
                 <Settings size={16} />
               </Button>
 
-              <Button
-                variant="icon"
-                onClick={handleLogout}
-                title="Log out"
-                aria-label="Log out"
-              >
+              <Button variant="icon" onClick={handleLogout} title="Log out" aria-label="Log out">
                 <LogOut size={16} />
               </Button>
             </>
@@ -165,20 +160,32 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
 
       {/* Active filters pill bar */}
       {(currentCountry || currentPath || currentReferrer) && (
-        <div className="bg-raised/40 border-t border-border px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 text-[12px] font-sans">
+        <div className="bg-raised/40 border-t border-border px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-2 text-[12px] font-sans">
           <span className="text-muted">Active Filters:</span>
           {currentCountry && (
-            <Chip variant="active" onRemove={() => updateQuery("country", null)}>
+            <Chip
+              variant="active"
+              onRemove={() => updateQuery("country", null)}
+              removeLabel={`Remove country filter: ${currentCountry}`}
+            >
               Country: {currentCountry}
             </Chip>
           )}
           {currentPath && (
-            <Chip variant="accent" onRemove={() => updateQuery("path", null)}>
+            <Chip
+              variant="accent"
+              onRemove={() => updateQuery("path", null)}
+              removeLabel={`Remove path filter: ${currentPath}`}
+            >
               Path: {currentPath}
             </Chip>
           )}
           {currentReferrer && (
-            <Chip variant="positive" onRemove={() => updateQuery("referrer", null)}>
+            <Chip
+              variant="positive"
+              onRemove={() => updateQuery("referrer", null)}
+              removeLabel={`Remove referrer filter: ${currentReferrer}`}
+            >
               Referrer: {currentReferrer}
             </Chip>
           )}
