@@ -39,9 +39,12 @@ Verify current versions with `pnpm view <pkg> version` before installing. Pin ex
 ```
 DATABASE_URL=        # Neon connection string
 SALT=                # random 32+ byte hex
-DASHBOARD_PASSWORD=  # dashboard login
+ALLOW_REGISTRATION=  # "false" closes public sign-up (open by default)
+ADMIN_EMAIL=         # optional, db:seed: admin account that claims unassigned sites
+ADMIN_PASSWORD=      # optional, db:seed
 CRON_SECRET=         # Vercel Cron auth
-ALLOWED_ORIGINS=     # comma-separated origins allowed to send events
+TRACKER_PATH=        # optional, default /s.js
+COLLECTOR_PATH=      # optional, default /api/e
 DATABASE_URL_TEST=   # optional, tests only: throwaway DB for tests/unit/queries.db.test.ts
 ```
 
@@ -112,7 +115,7 @@ Run roles in order. Each role has inputs, outputs, and an exit check. Do not sta
 
 - Tasks:
   - Write `public/a.js` (pageview on load, on `history.pushState`, on `popstate`; use `navigator.sendBeacon`; skip on DNT).
-  - Write `/api/collect`: Zod-validate body, reject bots (`lib/bots.ts`), check origin against `ALLOWED_ORIGINS`, add CORS headers, compute `visitor = sha256(SALT + utcDate + ip + ua).slice(0,16)`, parse UA to browser/OS/device, read geo headers, insert row, return 204.
+  - Write `/api/collect`: Zod-validate body, reject bots (`lib/bots.ts`), check origin against the site's registered domain, add CORS headers, compute `visitor = sha256(SALT + utcDate + ip + ua).slice(0,16)`, parse UA to browser/OS/device, read geo headers, insert row, return 204.
   - Basic rate limit per visitor hash (in-memory or DB count check).
 - Tests: unit tests for hash rotation across days, bot filter, validation rejects, no IP in any stored column.
 - Exit check: curl and Playwright test post an event, the row appears, and no raw IP exists anywhere in the DB.
@@ -150,7 +153,7 @@ Design rules: dark background, one accent hue plus a perceptually uniform sequen
 ### Agent 6: Dashboard
 
 - Tasks: compose overview page grid, date range picker (24h, 7d, 30d, 90d, custom; capped at the 90-day raw-event retention so every panel covers the same period), site switcher, filters (country, path, referrer) that update URL search params, server components fetch aggregates, client components render viz.
-- Auth: `middleware.ts` checks signed httpOnly session cookie set by `/login` against `DASHBOARD_PASSWORD` (constant-time compare). Dashboard cookie only; the tracked sites never receive cookies.
+- Auth: user accounts (argon2id passwords, DB sessions); `middleware.ts` requires the httpOnly session cookie set by `/login`, and every route checks the session and site ownership. Dashboard cookie only; the tracked sites never receive cookies.
 - Exit check: unauthenticated request to dashboard redirects to `/login`; authenticated flow shows all 8 viz with seeded data.
 
 ### Agent 7: Rollup and retention
