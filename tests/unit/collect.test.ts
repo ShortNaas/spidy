@@ -50,6 +50,19 @@ describe("POST /api/collect", () => {
     expect(insert!.values).toContain("t.co");
   });
 
+  it("decodes the city and keeps a 0 coordinate", async () => {
+    sites.set("s1", { id: "s1", domain: "example.com" });
+    const req = hit("s1");
+    req.headers.set("x-vercel-ip-city", "S%C3%A3o%20Paulo");
+    req.headers.set("x-vercel-ip-latitude", "0");
+    req.headers.set("x-vercel-ip-longitude", "-46.6");
+    expect((await POST(req)).status).toBe(204);
+    const values = calls.find((c) => c.text.includes("INSERT INTO events"))!.values;
+    expect(values).toContain("São Paulo");
+    expect(values).toContain(0);
+    expect(values).toContain(-46.6);
+  });
+
   it("does not cache unknown sites, so a site created later is accepted", async () => {
     expect((await POST(hit("late"))).status).toBe(400);
     sites.set("late", { id: "late", domain: "example.com" });

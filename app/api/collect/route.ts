@@ -65,6 +65,23 @@ export function isOriginAllowedForSite(origin: string | null, siteDomain: string
   }
 }
 
+/** Vercel URL-encodes non-ASCII city names ("S%C3%A3o%20Paulo"). */
+export function decodeHeader(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+/** A real 0 (equator, prime meridian) is a location, not a missing one. */
+export function toCoordinate(value: string | null): number | null {
+  if (!value) return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
 // In-memory rate limiting map: visitorHash -> { count, resetAt }
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
@@ -181,11 +198,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   // 8. Geo headers from Vercel
   const country = request.headers.get("x-vercel-ip-country") || null;
-  const city = request.headers.get("x-vercel-ip-city") || null;
-  const latHeader = request.headers.get("x-vercel-ip-latitude");
-  const lonHeader = request.headers.get("x-vercel-ip-longitude");
-  const lat = latHeader ? parseFloat(latHeader) || null : null;
-  const lon = lonHeader ? parseFloat(lonHeader) || null : null;
+  const city = decodeHeader(request.headers.get("x-vercel-ip-city"));
+  const lat = toCoordinate(request.headers.get("x-vercel-ip-latitude"));
+  const lon = toCoordinate(request.headers.get("x-vercel-ip-longitude"));
 
   // 9. Insert into database
   try {
