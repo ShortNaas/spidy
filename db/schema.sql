@@ -32,7 +32,7 @@ CREATE INDEX IF NOT EXISTS sites_user ON sites (user_id);
 
 CREATE TABLE IF NOT EXISTS events (
   ts timestamptz NOT NULL DEFAULT now(),
-  site_id text NOT NULL REFERENCES sites(id),
+  site_id text NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
   path text NOT NULL,
   referrer text,
   country text,
@@ -52,7 +52,7 @@ CREATE INDEX IF NOT EXISTS events_site_visitor ON events (site_id, visitor);
 
 CREATE TABLE IF NOT EXISTS daily_stats (
   day date NOT NULL,
-  site_id text NOT NULL REFERENCES sites(id),
+  site_id text NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
   path text NOT NULL,
   referrer text NOT NULL DEFAULT '',
   country text NOT NULL DEFAULT '',

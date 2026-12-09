@@ -37,24 +37,13 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  // 1. Delete events and daily_stats for all sites owned by this user
-  await sql`
-    DELETE FROM events
-    WHERE site_id IN (SELECT id FROM sites WHERE user_id = ${user.id}::uuid);
-  `;
-
-  await sql`
-    DELETE FROM daily_stats
-    WHERE site_id IN (SELECT id FROM sites WHERE user_id = ${user.id}::uuid);
-  `;
-
-  // 2. Delete user (cascades to sites and sessions)
+  // One atomic delete: cascades to sessions, sites, and their events and daily_stats
   await sql`
     DELETE FROM users
     WHERE id = ${user.id}::uuid;
   `;
 
-  // 3. Clear session cookie
+  // Clear session cookie
   const response = NextResponse.json({ ok: true, message: "Account deleted successfully" });
   response.cookies.set({
     ...SESSION_COOKIE_OPTIONS,
