@@ -16,8 +16,9 @@ interface CachedSite {
   cachedAt: number;
 }
 
-const siteCache = new Map<string, CachedSite | null>();
+const siteCache = new Map<string, CachedSite>();
 const SITE_CACHE_TTL_MS = 60 * 1000; // 60s
+const SITE_CACHE_MAX = 1000;
 
 export function resetSiteCacheForTesting(): void {
   siteCache.clear();
@@ -26,7 +27,7 @@ export function resetSiteCacheForTesting(): void {
 export async function getCachedSite(siteId: string): Promise<CachedSite | null> {
   const now = Date.now();
   const hit = siteCache.get(siteId);
-  if (hit !== undefined && (hit === null || now - hit.cachedAt < SITE_CACHE_TTL_MS)) {
+  if (hit && now - hit.cachedAt < SITE_CACHE_TTL_MS) {
     return hit;
   }
 
@@ -34,8 +35,8 @@ export async function getCachedSite(siteId: string): Promise<CachedSite | null> 
     SELECT id, domain FROM sites WHERE id = ${siteId};
   `) as Array<{ id: string; domain: string }>;
 
+  // Misses are not cached: site_id is public input, so caching them lets junk grow the map
   if (!rows || rows.length === 0) {
-    siteCache.set(siteId, null);
     return null;
   }
 
@@ -44,6 +45,7 @@ export async function getCachedSite(siteId: string): Promise<CachedSite | null> 
     domain: rows[0].domain.toLowerCase().trim(),
     cachedAt: now,
   };
+  if (siteCache.size >= SITE_CACHE_MAX) siteCache.clear();
   siteCache.set(siteId, site);
   return site;
 }
