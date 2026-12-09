@@ -18,6 +18,9 @@ import type {
   TimeseriesPoint,
 } from "@/lib/queries";
 
+const LOAD_FAILED = "Couldn't load this site's stats. Check your connection, then retry.";
+const SESSION_EXPIRED = "Your session has expired. Sign in again to see this site's stats.";
+
 export interface DashboardClientProps {
   siteId: string;
 }
@@ -77,9 +80,8 @@ export function DashboardClient({ siteId }: DashboardClientProps) {
 
     fetch(url)
       .then((res) => {
-        if (!res.ok) {
-          throw new Error(`Telemetry service returned status ${res.status}`);
-        }
+        if (res.status === 401) throw new Error(SESSION_EXPIRED);
+        if (!res.ok) throw new Error(`Stats request failed with status ${res.status}`);
         return res.json();
       })
       .then((data: AllStatsResponse) => {
@@ -92,7 +94,8 @@ export function DashboardClient({ siteId }: DashboardClientProps) {
       .catch((err: unknown) => {
         if (!isMounted) return;
         console.error("Dashboard stats fetch error:", err);
-        setError(err instanceof Error ? err.message : "Failed to load telemetry stats");
+        // Users see plain language; the technical detail stays in the console
+        setError(err instanceof Error && err.message === SESSION_EXPIRED ? SESSION_EXPIRED : LOAD_FAILED);
         setLoading(false);
       });
 
@@ -165,19 +168,30 @@ export function DashboardClient({ siteId }: DashboardClientProps) {
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setLoading(true);
-              setError(null);
-              setRetryCount((c) => c + 1);
-            }}
-            className="text-danger hover:text-white hover:bg-danger/20 shrink-0 flex items-center gap-1.5"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>Retry</span>
-          </Button>
+          {error === SESSION_EXPIRED ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              href={`/login?next=${encodeURIComponent(`/dashboard/sites/${siteId}`)}`}
+              className="text-danger hover:text-white hover:bg-danger/20 shrink-0"
+            >
+              Sign in
+            </Button>
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setLoading(true);
+                setError(null);
+                setRetryCount((c) => c + 1);
+              }}
+              className="text-danger hover:text-white hover:bg-danger/20 shrink-0 flex items-center gap-1.5"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </Button>
+          )}
         </div>
       )}
 
