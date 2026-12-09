@@ -224,6 +224,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       );
     `;
   } catch (err) {
+    // Site deleted while still in this instance's 60s cache: the foreign key rejects the row
+    if ((err as { code?: string }).code === "23503") {
+      return new NextResponse("Unknown site_id", { status: 400, headers: corsHeaders });
+    }
     console.error("Database insert error in /api/collect:", err);
     return new NextResponse("Internal Server Error", {
       status: 500,

@@ -123,3 +123,54 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   return NextResponse.json({ error: "Failed to create site" }, { status: 500 });
 }
+
+const deleteSiteSchema = z.object({
+  id: z.string().min(1).max(64),
+  confirmDomain: z.string().min(1, "Type the site's domain to confirm").max(253),
+});
+
+/**
+ * Deletes one of the signed-in user's sites. Its events and daily_stats go with it
+ * (ON DELETE CASCADE, migration 0003). The typed domain guards against a misclick.
+ */
+export async function DELETE(request: NextRequest): Promise<NextResponse> {
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const user = await getSessionUser(token);
+  if (!user) {
+    return NextResponse.json({ error: SESSION_EXPIRED_MESSAGE }, { status: 401 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
+  }
+
+  const parsed = deleteSiteSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || "Invalid input" },
+      { status: 400 }
+    );
+  }
+
+  const { id, confirmDomain } = parsed.data;
+  // Ownership is part of the WHERE clause, so another user's site reads as "not found"
+  const deleted = (await sql`
+    DELETE FROM sites
+    WHERE id = ${id}
+      AND user_id = ${user.id}::uuid
+      AND domain = ${normalizeDomain(confirmDomain)}
+    RETURNING id;
+  `) as Array<{ id: string }>;
+
+  if (deleted.length === 0) {
+    return NextResponse.json(
+      { error: "That domain doesn't match one of your sites. Check the spelling and try again." },
+      { status: 400 }
+    );
+  }
+
+  return NextResponse.json({ ok: true, id: deleted[0].id });
+}

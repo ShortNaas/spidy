@@ -7,6 +7,7 @@ import { ArrowLeft, KeyRound, AlertTriangle } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { SitesCard } from "@/components/settings/SitesCard";
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -115,7 +116,7 @@ export default function SettingsPage() {
         </Link>
         <h1 className="text-heading leading-[1.15] font-semibold tracking-tight text-white">Account Settings</h1>
         <p className="text-label text-muted mt-1">
-          Manage your account credentials and security preferences.
+          Manage your sites, password and account.
         </p>
       </div>
 
@@ -189,6 +190,8 @@ export default function SettingsPage() {
           </Button>
         </form>
       </Card>
+
+      <SitesCard />
 
       {/* Danger Zone: Delete Account */}
       <Card
