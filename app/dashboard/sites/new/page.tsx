@@ -62,13 +62,7 @@ export default function NewSitePage() {
         const res = await fetch(`/api/live?siteId=${createdSite?.id}`);
         if (!res.ok) return;
         const data = await res.json();
-        if (
-          data.totalViews30Min > 0 ||
-          data.activeVisitors5Min > 0 ||
-          (Array.isArray(data.recentMarkers) && data.recentMarkers.length > 0) ||
-          data.recentCount > 0 ||
-          (Array.isArray(data.events) && data.events.length > 0)
-        ) {
+        if (data.totalViews30Min > 0) {
           if (active) {
             setHasReceivedEvent(true);
           }
