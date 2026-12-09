@@ -42,6 +42,7 @@ SALT=                # random 32+ byte hex
 DASHBOARD_PASSWORD=  # dashboard login
 CRON_SECRET=         # Vercel Cron auth
 ALLOWED_ORIGINS=     # comma-separated origins allowed to send events
+DATABASE_URL_TEST=   # optional, tests only: throwaway DB for tests/unit/queries.db.test.ts
 ```
 
 ## Repo structure
