@@ -2,18 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const SESSION_COOKIE_NAME = "spidy_session";
 
-function addSecurityHeaders(response: NextResponse): NextResponse {
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("X-Frame-Options", "DENY");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  response.headers.set(
-    "Content-Security-Policy",
-    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; connect-src 'self' https:; font-src 'self' data:;"
-  );
-  return response;
-}
-
+// Security headers and CSP come from next.config.ts headers(); one source, so they can't disagree
 export function middleware(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
   const method = request.method;
@@ -50,7 +39,7 @@ export function middleware(request: NextRequest): NextResponse {
     if (hasSession) {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
-    return addSecurityHeaders(NextResponse.next());
+    return NextResponse.next();
   }
 
   // 3. Protect /dashboard and /api/stats
@@ -66,7 +55,7 @@ export function middleware(request: NextRequest): NextResponse {
     }
   }
 
-  return addSecurityHeaders(NextResponse.next());
+  return NextResponse.next();
 }
 
 export const config = {
