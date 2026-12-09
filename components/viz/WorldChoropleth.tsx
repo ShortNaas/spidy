@@ -22,43 +22,10 @@ interface GeoJsonFeature {
   id?: string;
   properties: {
     name: string;
+    a2: string; // ISO alpha-2, the form Vercel's x-vercel-ip-country gives
   };
   geometry: Record<string, unknown>;
 }
-
-// Alpha-2 to Alpha-3 ISO country mapping for standard 110m world datasets
-const ALPHA2_TO_ALPHA3: Record<string, string> = {
-  US: "USA",
-  GB: "GBR",
-  DE: "DEU",
-  FR: "FRA",
-  JP: "JPN",
-  CA: "CAN",
-  AU: "AUS",
-  NL: "NLD",
-  SE: "SWE",
-  IN: "IND",
-  BR: "BRA",
-  SG: "SGP",
-  ES: "ESP",
-  IT: "ITA",
-  PL: "POL",
-  CH: "CHE",
-  AT: "AUT",
-  BE: "BEL",
-  DK: "DNK",
-  NO: "NOR",
-  FI: "FIN",
-  IE: "IRL",
-  NZ: "NZL",
-  MX: "MEX",
-  KR: "KOR",
-  CN: "CHN",
-  ZA: "ZAF",
-  IL: "ISR",
-  PT: "PRT",
-  CZ: "CZE",
-};
 
 export function WorldChoropleth({
   data = [],
@@ -95,18 +62,13 @@ export function WorldChoropleth({
       });
   }, []);
 
-  // Map input data by ISO country code
+  // Map input data by ISO alpha-2 country code
   const { countryMap, maxVisitors } = useMemo(() => {
-    const map = new Map<string, { views: number; visitors: number; name: string }>();
+    const map = new Map<string, { views: number; visitors: number }>();
     let max = 1;
 
     for (const item of data) {
-      const code = item.name.toUpperCase();
-      const a3 = ALPHA2_TO_ALPHA3[code] || code;
-
-      map.set(code, { views: item.views, visitors: item.visitors, name: item.name });
-      map.set(a3, { views: item.views, visitors: item.visitors, name: item.name });
-
+      map.set(item.name.toUpperCase(), { views: item.views, visitors: item.visitors });
       if (item.visitors > max) max = item.visitors;
     }
 
@@ -127,9 +89,7 @@ export function WorldChoropleth({
       const id = (feat.id || "").toUpperCase();
       const name = feat.properties.name || "";
       const d = pathGen(feat as unknown as GeoPermissibleObjects) || "";
-
-      // Look up stats
-      const stats = countryMap.get(id) || countryMap.get(name.toUpperCase());
+      const stats = countryMap.get(feat.properties.a2);
 
       return {
         id,

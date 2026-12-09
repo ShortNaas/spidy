@@ -3,7 +3,7 @@
   "features": [
     {
       "type": "Feature",
-      "properties": { "name": "Afghanistan" },
+      "properties": { "name": "Afghanistan", "a2": "AF" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -84,7 +84,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Angola" },
+      "properties": { "name": "Angola", "a2": "AO" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -177,7 +177,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Albania" },
+      "properties": { "name": "Albania", "a2": "AL" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -211,7 +211,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "United Arab Emirates" },
+      "properties": { "name": "United Arab Emirates", "a2": "AE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -245,7 +245,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Argentina" },
+      "properties": { "name": "Argentina", "a2": "AR" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -384,7 +384,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Armenia" },
+      "properties": { "name": "Armenia", "a2": "AM" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -416,7 +416,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Antarctica" },
+      "properties": { "name": "Antarctica", "a2": "AQ" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -1116,7 +1116,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "French Southern and Antarctic Lands" },
+      "properties": { "name": "French Southern and Antarctic Lands", "a2": "TF" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1137,7 +1137,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Australia" },
+      "properties": { "name": "Australia", "a2": "AU" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -1396,7 +1396,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Austria" },
+      "properties": { "name": "Austria", "a2": "AT" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1445,7 +1445,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Azerbaijan" },
+      "properties": { "name": "Azerbaijan", "a2": "AZ" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -1507,7 +1507,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Burundi" },
+      "properties": { "name": "Burundi", "a2": "BI" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1532,7 +1532,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Belgium" },
+      "properties": { "name": "Belgium", "a2": "BE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1559,7 +1559,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Benin" },
+      "properties": { "name": "Benin", "a2": "BJ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1596,7 +1596,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Burkina Faso" },
+      "properties": { "name": "Burkina Faso", "a2": "BF" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1647,7 +1647,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Bangladesh" },
+      "properties": { "name": "Bangladesh", "a2": "BD" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1695,7 +1695,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Bulgaria" },
+      "properties": { "name": "Bulgaria", "a2": "BG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1735,7 +1735,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "The Bahamas" },
+      "properties": { "name": "The Bahamas", "a2": "BS" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -1778,7 +1778,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Bosnia and Herzegovina" },
+      "properties": { "name": "Bosnia and Herzegovina", "a2": "BA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1812,7 +1812,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Belarus" },
+      "properties": { "name": "Belarus", "a2": "BY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1868,7 +1868,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Belize" },
+      "properties": { "name": "Belize", "a2": "BZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1900,7 +1900,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Bolivia" },
+      "properties": { "name": "Bolivia", "a2": "BO" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1972,7 +1972,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Brazil" },
+      "properties": { "name": "Brazil", "a2": "BR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -2187,7 +2187,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Brunei" },
+      "properties": { "name": "Brunei", "a2": "BN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -2207,7 +2207,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Bhutan" },
+      "properties": { "name": "Bhutan", "a2": "BT" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -2232,7 +2232,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Botswana" },
+      "properties": { "name": "Botswana", "a2": "BW" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -2284,7 +2284,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Central African Republic" },
+      "properties": { "name": "Central African Republic", "a2": "CF" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -2358,7 +2358,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Canada" },
+      "properties": { "name": "Canada", "a2": "CA" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -3283,7 +3283,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Switzerland" },
+      "properties": { "name": "Switzerland", "a2": "CH" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -3319,7 +3319,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Chile" },
+      "properties": { "name": "Chile", "a2": "CL" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -3451,7 +3451,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "China" },
+      "properties": { "name": "China", "a2": "CN" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -3709,7 +3709,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Ivory Coast" },
+      "properties": { "name": "Ivory Coast", "a2": "CI" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -3767,7 +3767,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Cameroon" },
+      "properties": { "name": "Cameroon", "a2": "CM" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -3840,7 +3840,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Democratic Republic of the Congo" },
+      "properties": { "name": "Democratic Republic of the Congo", "a2": "CD" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -3974,7 +3974,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Republic of the Congo" },
+      "properties": { "name": "Republic of the Congo", "a2": "CG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4035,7 +4035,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Colombia" },
+      "properties": { "name": "Colombia", "a2": "CO" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4147,7 +4147,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Costa Rica" },
+      "properties": { "name": "Costa Rica", "a2": "CR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4195,7 +4195,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Cuba" },
+      "properties": { "name": "Cuba", "a2": "CU" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4249,7 +4249,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Northern Cyprus" },
+      "properties": { "name": "Northern Cyprus", "a2": "CY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4277,7 +4277,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Cyprus" },
+      "properties": { "name": "Cyprus", "a2": "CY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4304,7 +4304,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Czech Republic" },
+      "properties": { "name": "Czech Republic", "a2": "CZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4351,7 +4351,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Germany" },
+      "properties": { "name": "Germany", "a2": "DE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4421,7 +4421,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Djibouti" },
+      "properties": { "name": "Djibouti", "a2": "DJ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4448,7 +4448,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Denmark" },
+      "properties": { "name": "Denmark", "a2": "DK" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -4490,7 +4490,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Dominican Republic" },
+      "properties": { "name": "Dominican Republic", "a2": "DO" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4528,7 +4528,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Algeria" },
+      "properties": { "name": "Algeria", "a2": "DZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4602,7 +4602,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Ecuador" },
+      "properties": { "name": "Ecuador", "a2": "EC" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4647,7 +4647,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Egypt" },
+      "properties": { "name": "Egypt", "a2": "EG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4701,7 +4701,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Eritrea" },
+      "properties": { "name": "Eritrea", "a2": "ER" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4741,7 +4741,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Spain" },
+      "properties": { "name": "Spain", "a2": "ES" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4804,7 +4804,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Estonia" },
+      "properties": { "name": "Estonia", "a2": "EE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4833,7 +4833,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Ethiopia" },
+      "properties": { "name": "Ethiopia", "a2": "ET" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4904,7 +4904,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Finland" },
+      "properties": { "name": "Finland", "a2": "FI" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -4954,7 +4954,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Fiji" },
+      "properties": { "name": "Fiji", "a2": "FJ" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -4998,7 +4998,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Falkland Islands" },
+      "properties": { "name": "Falkland Islands", "a2": "FK" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5020,7 +5020,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "France" },
+      "properties": { "name": "France", "a2": "FR" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -5116,7 +5116,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Gabon" },
+      "properties": { "name": "Gabon", "a2": "GA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5159,7 +5159,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "England" },
+      "properties": { "name": "England", "a2": "GB" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -5233,7 +5233,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Georgia" },
+      "properties": { "name": "Georgia", "a2": "GE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5269,7 +5269,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Ghana" },
+      "properties": { "name": "Ghana", "a2": "GH" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5306,7 +5306,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Guinea" },
+      "properties": { "name": "Guinea", "a2": "GN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5388,7 +5388,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Gambia" },
+      "properties": { "name": "Gambia", "a2": "GM" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5416,7 +5416,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Guinea Bissau" },
+      "properties": { "name": "Guinea Bissau", "a2": "GW" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5447,7 +5447,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Equatorial Guinea" },
+      "properties": { "name": "Equatorial Guinea", "a2": "GQ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5466,7 +5466,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Greece" },
+      "properties": { "name": "Greece", "a2": "GR" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -5538,7 +5538,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Greenland" },
+      "properties": { "name": "Greenland", "a2": "GL" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5682,7 +5682,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Guatemala" },
+      "properties": { "name": "Guatemala", "a2": "GT" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5729,7 +5729,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Guyana" },
+      "properties": { "name": "Guyana", "a2": "GY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5781,7 +5781,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Honduras" },
+      "properties": { "name": "Honduras", "a2": "HN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5850,7 +5850,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Croatia" },
+      "properties": { "name": "Croatia", "a2": "HR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5904,7 +5904,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Haiti" },
+      "properties": { "name": "Haiti", "a2": "HT" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5937,7 +5937,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Hungary" },
+      "properties": { "name": "Hungary", "a2": "HU" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -5980,7 +5980,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Indonesia" },
+      "properties": { "name": "Indonesia", "a2": "ID" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -6292,7 +6292,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "India" },
+      "properties": { "name": "India", "a2": "IN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6440,7 +6440,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Ireland" },
+      "properties": { "name": "Ireland", "a2": "IE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6465,7 +6465,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Iran" },
+      "properties": { "name": "Iran", "a2": "IR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6552,7 +6552,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Iraq" },
+      "properties": { "name": "Iraq", "a2": "IQ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6594,7 +6594,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Iceland" },
+      "properties": { "name": "Iceland", "a2": "IS" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6626,7 +6626,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Israel" },
+      "properties": { "name": "Israel", "a2": "IL" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6661,7 +6661,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Italy" },
+      "properties": { "name": "Italy", "a2": "IT" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -6770,7 +6770,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Jamaica" },
+      "properties": { "name": "Jamaica", "a2": "JM" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6793,7 +6793,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Jordan" },
+      "properties": { "name": "Jordan", "a2": "JO" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -6824,7 +6824,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Japan" },
+      "properties": { "name": "Japan", "a2": "JP" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -6911,7 +6911,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Kazakhstan" },
+      "properties": { "name": "Kazakhstan", "a2": "KZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7035,7 +7035,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Kenya" },
+      "properties": { "name": "Kenya", "a2": "KE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7084,7 +7084,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Kyrgyzstan" },
+      "properties": { "name": "Kyrgyzstan", "a2": "KG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7131,7 +7131,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Cambodia" },
+      "properties": { "name": "Cambodia", "a2": "KH" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7160,7 +7160,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "South Korea" },
+      "properties": { "name": "South Korea", "a2": "KR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7191,7 +7191,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Kosovo" },
+      "properties": { "name": "Kosovo", "a2": "XK" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7224,7 +7224,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Kuwait" },
+      "properties": { "name": "Kuwait", "a2": "KW" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7245,7 +7245,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Laos" },
+      "properties": { "name": "Laos", "a2": "LA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7294,7 +7294,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Lebanon" },
+      "properties": { "name": "Lebanon", "a2": "LB" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7317,7 +7317,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Liberia" },
+      "properties": { "name": "Liberia", "a2": "LR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7356,7 +7356,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Libya" },
+      "properties": { "name": "Libya", "a2": "LY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7424,7 +7424,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Sri Lanka" },
+      "properties": { "name": "Sri Lanka", "a2": "LK" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7446,7 +7446,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Lesotho" },
+      "properties": { "name": "Lesotho", "a2": "LS" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7470,7 +7470,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Lithuania" },
+      "properties": { "name": "Lithuania", "a2": "LT" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7501,7 +7501,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Luxembourg" },
+      "properties": { "name": "Luxembourg", "a2": "LU" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7520,7 +7520,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Latvia" },
+      "properties": { "name": "Latvia", "a2": "LV" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7554,7 +7554,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Morocco" },
+      "properties": { "name": "Morocco", "a2": "MA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7630,7 +7630,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Moldova" },
+      "properties": { "name": "Moldova", "a2": "MD" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7669,7 +7669,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Madagascar" },
+      "properties": { "name": "Madagascar", "a2": "MG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7730,7 +7730,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Mexico" },
+      "properties": { "name": "Mexico", "a2": "MX" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7912,7 +7912,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Macedonia" },
+      "properties": { "name": "Macedonia", "a2": "MK" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -7941,7 +7941,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Mali" },
+      "properties": { "name": "Mali", "a2": "ML" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8029,7 +8029,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Myanmar" },
+      "properties": { "name": "Myanmar", "a2": "MM" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8111,7 +8111,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Montenegro" },
+      "properties": { "name": "Montenegro", "a2": "ME" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8141,7 +8141,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Mongolia" },
+      "properties": { "name": "Mongolia", "a2": "MN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8228,7 +8228,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Mozambique" },
+      "properties": { "name": "Mozambique", "a2": "MZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8317,7 +8317,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Mauritania" },
+      "properties": { "name": "Mauritania", "a2": "MR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8368,7 +8368,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Malawi" },
+      "properties": { "name": "Malawi", "a2": "MW" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8408,7 +8408,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Malaysia" },
+      "properties": { "name": "Malaysia", "a2": "MY" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -8488,7 +8488,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Namibia" },
+      "properties": { "name": "Namibia", "a2": "NA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8544,7 +8544,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "New Caledonia" },
+      "properties": { "name": "New Caledonia", "a2": "NC" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8569,7 +8569,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Niger" },
+      "properties": { "name": "Niger", "a2": "NE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8639,7 +8639,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Nigeria" },
+      "properties": { "name": "Nigeria", "a2": "NG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8709,7 +8709,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Nicaragua" },
+      "properties": { "name": "Nicaragua", "a2": "NI" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8773,7 +8773,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Netherlands" },
+      "properties": { "name": "Netherlands", "a2": "NL" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8799,7 +8799,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Norway" },
+      "properties": { "name": "Norway", "a2": "NO" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -8913,7 +8913,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Nepal" },
+      "properties": { "name": "Nepal", "a2": "NP" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -8948,7 +8948,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "New Zealand" },
+      "properties": { "name": "New Zealand", "a2": "NZ" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -9032,7 +9032,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Oman" },
+      "properties": { "name": "Oman", "a2": "OM" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -9097,7 +9097,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Pakistan" },
+      "properties": { "name": "Pakistan", "a2": "PK" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9175,7 +9175,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Panama" },
+      "properties": { "name": "Panama", "a2": "PA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9239,7 +9239,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Peru" },
+      "properties": { "name": "Peru", "a2": "PE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9327,7 +9327,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Philippines" },
+      "properties": { "name": "Philippines", "a2": "PH" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -9475,7 +9475,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Papua New Guinea" },
+      "properties": { "name": "Papua New Guinea", "a2": "PG" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -9582,7 +9582,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Poland" },
+      "properties": { "name": "Poland", "a2": "PL" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9639,7 +9639,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Puerto Rico" },
+      "properties": { "name": "Puerto Rico", "a2": "PR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9660,7 +9660,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "North Korea" },
+      "properties": { "name": "North Korea", "a2": "KP" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9715,7 +9715,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Portugal" },
+      "properties": { "name": "Portugal", "a2": "PT" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9760,7 +9760,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Paraguay" },
+      "properties": { "name": "Paraguay", "a2": "PY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9805,7 +9805,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Qatar" },
+      "properties": { "name": "Qatar", "a2": "QA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9826,7 +9826,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Romania" },
+      "properties": { "name": "Romania", "a2": "RO" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -9882,7 +9882,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Russia" },
+      "properties": { "name": "Russia", "a2": "RU" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -10542,7 +10542,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Rwanda" },
+      "properties": { "name": "Rwanda", "a2": "RW" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -10567,7 +10567,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Western Sahara" },
+      "properties": { "name": "Western Sahara", "a2": "EH" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -10607,7 +10607,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Saudi Arabia" },
+      "properties": { "name": "Saudi Arabia", "a2": "SA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -10695,7 +10695,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Sudan" },
+      "properties": { "name": "Sudan", "a2": "SD" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -10786,7 +10786,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "South Sudan" },
+      "properties": { "name": "South Sudan", "a2": "SS" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -10861,7 +10861,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Senegal" },
+      "properties": { "name": "Senegal", "a2": "SN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -10917,7 +10917,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Solomon Islands" },
+      "properties": { "name": "Solomon Islands", "a2": "SB" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -10984,7 +10984,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Sierra Leone" },
+      "properties": { "name": "Sierra Leone", "a2": "SL" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11018,7 +11018,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "El Salvador" },
+      "properties": { "name": "El Salvador", "a2": "SV" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11050,7 +11050,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Somaliland" },
+      "properties": { "name": "Somaliland", "a2": "SO" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11086,7 +11086,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Somalia" },
+      "properties": { "name": "Somalia", "a2": "SO" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11134,7 +11134,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Republic of Serbia" },
+      "properties": { "name": "Republic of Serbia", "a2": "RS" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11192,7 +11192,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Suriname" },
+      "properties": { "name": "Suriname", "a2": "SR" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11230,7 +11230,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Slovakia" },
+      "properties": { "name": "Slovakia", "a2": "SK" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11275,7 +11275,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Slovenia" },
+      "properties": { "name": "Slovenia", "a2": "SI" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11305,7 +11305,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Sweden" },
+      "properties": { "name": "Sweden", "a2": "SE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11357,7 +11357,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Swaziland" },
+      "properties": { "name": "Swaziland", "a2": "SZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11380,7 +11380,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Syria" },
+      "properties": { "name": "Syria", "a2": "SY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11419,7 +11419,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Chad" },
+      "properties": { "name": "Chad", "a2": "TD" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11489,7 +11489,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Togo" },
+      "properties": { "name": "Togo", "a2": "TG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11520,7 +11520,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Thailand" },
+      "properties": { "name": "Thailand", "a2": "TH" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11596,7 +11596,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Tajikistan" },
+      "properties": { "name": "Tajikistan", "a2": "TJ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11649,7 +11649,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Turkmenistan" },
+      "properties": { "name": "Turkmenistan", "a2": "TM" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11715,7 +11715,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "East Timor" },
+      "properties": { "name": "East Timor", "a2": "TL" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11738,7 +11738,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Trinidad and Tobago" },
+      "properties": { "name": "Trinidad and Tobago", "a2": "TT" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11758,7 +11758,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Tunisia" },
+      "properties": { "name": "Tunisia", "a2": "TN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11801,7 +11801,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Turkey" },
+      "properties": { "name": "Turkey", "a2": "TR" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -11886,7 +11886,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Taiwan" },
+      "properties": { "name": "Taiwan", "a2": "TW" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11907,7 +11907,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "United Republic of Tanzania" },
+      "properties": { "name": "United Republic of Tanzania", "a2": "TZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -11968,7 +11968,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Uganda" },
+      "properties": { "name": "Uganda", "a2": "UG" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12007,7 +12007,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Ukraine" },
+      "properties": { "name": "Ukraine", "a2": "UA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12117,7 +12117,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Uruguay" },
+      "properties": { "name": "Uruguay", "a2": "UY" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12150,7 +12150,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "USA" },
+      "properties": { "name": "USA", "a2": "US" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -12644,7 +12644,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Uzbekistan" },
+      "properties": { "name": "Uzbekistan", "a2": "UZ" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12710,7 +12710,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Venezuela" },
+      "properties": { "name": "Venezuela", "a2": "VE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12814,7 +12814,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Vietnam" },
+      "properties": { "name": "Vietnam", "a2": "VN" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12870,7 +12870,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Vanuatu" },
+      "properties": { "name": "Vanuatu", "a2": "VU" },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
@@ -12900,7 +12900,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "West Bank" },
+      "properties": { "name": "West Bank", "a2": "PS" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12921,7 +12921,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Yemen" },
+      "properties": { "name": "Yemen", "a2": "YE" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -12977,7 +12977,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "South Africa" },
+      "properties": { "name": "South Africa", "a2": "ZA" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -13085,7 +13085,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Zambia" },
+      "properties": { "name": "Zambia", "a2": "ZM" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -13158,7 +13158,7 @@
     },
     {
       "type": "Feature",
-      "properties": { "name": "Zimbabwe" },
+      "properties": { "name": "Zimbabwe", "a2": "ZW" },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
