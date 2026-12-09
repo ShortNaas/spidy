@@ -29,7 +29,7 @@ export function Table<T>({
 }: TableProps<T>) {
   if (data.length === 0) {
     return (
-      <div className="py-8 text-center text-[12px] font-sans text-muted">
+      <div className="py-8 text-center text-[0.75rem] font-sans text-muted">
         {emptyMessage}
       </div>
     );
@@ -44,7 +44,7 @@ export function Table<T>({
               <th
                 key={col.key}
                 style={{ width: col.width }}
-                className={`py-2 px-3 text-[12px] font-sans font-medium text-muted tracking-tight ${
+                className={`py-2 px-3 text-[0.75rem] font-sans font-medium text-muted tracking-tight ${
                   col.isNumeric ? "text-right" : "text-left"
                 } ${idx === 0 ? "rounded-l-xl" : ""} ${
                   idx === columns.length - 1 ? "rounded-r-xl" : ""
@@ -68,7 +68,7 @@ export function Table<T>({
                   return (
                     <td
                       key={col.key}
-                      className={`py-2.5 px-3 text-[13px] text-white relative ${
+                      className={`py-2.5 px-3 text-[0.8125rem] text-white relative ${
                         col.isNumeric ? "text-right font-mono tabular-nums text-muted group-hover:text-white" : "font-sans"
                       }`}
                     >

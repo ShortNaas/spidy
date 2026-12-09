@@ -152,9 +152,9 @@ export function GlobeLive({
             <span className="animate-live-pulse absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
           </span>
-          <span className="font-sans text-[13px] font-medium text-white">Live Global Traffic</span>
+          <span className="font-sans text-[0.8125rem] font-medium text-white">Live Global Traffic</span>
         </div>
-        <span className="font-mono text-[11px] tabular-nums text-muted bg-raised px-2.5 py-0.5 rounded-full border border-border">
+        <span className="font-mono text-[0.6875rem] tabular-nums text-muted bg-raised px-2.5 py-0.5 rounded-full border border-border">
           {markers.length} {markers.length === 1 ? "beacon" : "beacons"}
         </span>
       </div>

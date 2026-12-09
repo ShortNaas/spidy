@@ -58,9 +58,9 @@ export function RegisterForm() {
       <div className="relative z-10 w-full max-w-[420px]">
         {/* Brand header */}
         <div className="text-center mb-8 flex flex-col items-center">
-          <Wordmark href="/" className="mb-3 text-[22px]" />
-          <h1 className="font-sans font-medium text-[20px] text-white">Create Account</h1>
-          <p className="font-sans text-[13px] text-muted mt-1">
+          <Wordmark href="/" className="mb-3 text-[1.375rem]" />
+          <h1 className="font-sans font-medium text-[1.25rem] text-white">Create Account</h1>
+          <p className="font-sans text-[0.8125rem] text-muted mt-1">
             Start tracking cookieless, privacy-first analytics
           </p>
         </div>
@@ -70,7 +70,7 @@ export function RegisterForm() {
             {error && (
               <div
                 data-testid="register-error"
-                className="bg-danger/10 border border-danger/30 text-danger text-[12px] px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
+                className="bg-danger/10 border border-danger/30 text-danger text-[0.75rem] px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
                 role="alert"
               >
                 {error}
@@ -114,7 +114,7 @@ export function RegisterForm() {
               {loading ? "Creating account..." : "Create account"}
             </Button>
 
-            <div className="pt-2 text-center text-[13px] text-muted font-sans">
+            <div className="pt-2 text-center text-[0.8125rem] text-muted font-sans">
               Already have an account?{" "}
               <Link
                 href="/login"
@@ -126,7 +126,7 @@ export function RegisterForm() {
           </form>
         </div>
 
-        <div className="mt-8 text-center text-[12px] text-muted font-mono">
+        <div className="mt-8 text-center text-[0.75rem] text-muted font-mono">
           Cookieless · Privacy-First · Zero Fingerprinting
         </div>
       </div>

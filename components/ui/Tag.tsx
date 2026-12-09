@@ -12,7 +12,7 @@ export interface TagProps {
 export function Tag({ children, className = "", dotColor = "border-white/70" }: TagProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-raised border border-border text-[13px] font-medium text-white select-none ${className}`}
+      className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-raised border border-border text-[0.8125rem] font-medium text-white select-none ${className}`}
     >
       <span
         className={`w-2 h-2 rounded-full border ${dotColor} shrink-0`}

@@ -30,8 +30,8 @@ export function EmptyState({
       <div className="absolute inset-0 dotgrid opacity-40 pointer-events-none" />
 
       <div className="relative z-10 max-w-sm space-y-2">
-        <h4 className="font-sans font-medium text-[16px] text-white">{title}</h4>
-        <p className="font-sans text-[13px] text-muted leading-relaxed">{message}</p>
+        <h4 className="font-sans font-medium text-[1rem] text-white">{title}</h4>
+        <p className="font-sans text-[0.8125rem] text-muted leading-relaxed">{message}</p>
         {(onAction || onSecondaryAction) && (
           <div className="pt-3 flex flex-wrap items-center justify-center gap-2">
             {onAction && (

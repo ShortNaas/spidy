@@ -43,14 +43,14 @@ export default function DevUiGalleryPage() {
       <header className="border-b border-border pb-6 flex items-center justify-between">
         <div>
           <Wordmark href="" />
-          <p className="text-[13px] text-muted mt-1">Design System Primitive Catalog (/dev/ui)</p>
+          <p className="text-[0.8125rem] text-muted mt-1">Design System Primitive Catalog (/dev/ui)</p>
         </div>
         <Tag>Design Tokens v3</Tag>
       </header>
 
       {/* 1. Buttons */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">1. Buttons (Pill Architecture)</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">1. Buttons (Pill Architecture)</h2>
         <div className="flex flex-wrap gap-4 items-center p-6 bg-surface border border-border rounded-3xl">
           <Button variant="primary">Primary Pill</Button>
           <Button variant="secondary">Secondary Pill</Button>
@@ -67,7 +67,7 @@ export default function DevUiGalleryPage() {
 
       {/* 2. Tags & Badges */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">2. Tags & Status Chips</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">2. Tags & Status Chips</h2>
         <div className="flex flex-wrap gap-4 items-center p-6 bg-surface border border-border rounded-3xl">
           <Tag>Section Label</Tag>
           <Chip variant="neutral">Default Chip</Chip>
@@ -97,7 +97,7 @@ export default function DevUiGalleryPage() {
 
       {/* 3. Tabs / Range Presets */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">3. Horizon Tabs (Segmented Pill Group)</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">3. Horizon Tabs (Segmented Pill Group)</h2>
         <div className="p-6 bg-surface border border-border rounded-3xl">
           <Tabs
             tabs={[
@@ -115,7 +115,7 @@ export default function DevUiGalleryPage() {
 
       {/* 4. Form Inputs */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">4. Inputs & Field States</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">4. Inputs & Field States</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-surface border border-border rounded-3xl">
           <Input label="Domain name" placeholder="acme.com" icon={<Search size={16} />} />
           <Input label="Site identifier" defaultValue="spidy-prod" hint="Generated automatically" />
@@ -125,7 +125,7 @@ export default function DevUiGalleryPage() {
 
       {/* 5. Cards & KPI Cards */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">5. Cards & KPI Telemetry</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">5. Cards & KPI Telemetry</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <KpiCard
             label="Total Pageviews"
@@ -156,7 +156,7 @@ export default function DevUiGalleryPage() {
               </Button>
             }
           >
-            <div className="py-6 text-center text-muted text-[13px]">
+            <div className="py-6 text-center text-muted text-[0.8125rem]">
               Card inner container with .sheen and 24px radius.
             </div>
           </Card>
@@ -165,7 +165,7 @@ export default function DevUiGalleryPage() {
 
       {/* 6. Tables with Inline Hatched Share Bar */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">6. Telemetry Table (Hatched Share Bar)</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">6. Telemetry Table (Hatched Share Bar)</h2>
         <div className="p-6 bg-surface border border-border rounded-3xl">
           <Table
             columns={tableColumns}
@@ -179,7 +179,7 @@ export default function DevUiGalleryPage() {
 
       {/* 7. Tooltips & Skeletons */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">7. Tooltip, Skeleton & Banner</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">7. Tooltip, Skeleton & Banner</h2>
         <div className="space-y-4 p-6 bg-surface border border-border rounded-3xl">
           <Banner text="You are viewing demo data" actionText="Create your own" actionHref="/register" />
           <div className="flex items-center gap-6 pt-4">
@@ -194,7 +194,7 @@ export default function DevUiGalleryPage() {
 
       {/* 8. Empty State */}
       <section className="space-y-4">
-        <h2 className="text-[18px] font-semibold text-white">8. Empty State (Dotgrid Backdrop)</h2>
+        <h2 className="text-[1.125rem] font-semibold text-white">8. Empty State (Dotgrid Backdrop)</h2>
         <EmptyState
           title="No Visitor Activity"
           message="No beacon telemetry received during this observation period."

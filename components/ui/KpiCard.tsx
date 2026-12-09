@@ -71,7 +71,7 @@ export function KpiCard({
       className={`bg-surface border border-border hover:border-border-hover rounded-3xl p-6 sheen transition-colors duration-150 flex flex-col justify-between ${className}`}
     >
       <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
-        <span className="font-sans text-[13px] text-muted font-normal leading-none">{label}</span>
+        <span className="font-sans text-[0.8125rem] text-muted font-normal leading-none">{label}</span>
         {deltaPct !== undefined && <DeltaBadge value={deltaPct} invert={invert} />}
       </div>
 
@@ -79,8 +79,8 @@ export function KpiCard({
         <span
           className={`text-white tracking-tight ${
             isLiveValue
-              ? "font-mono font-medium text-[28px] tabular-nums"
-              : "font-sans font-light text-[40px] leading-none"
+              ? "font-mono font-medium text-[1.75rem] tabular-nums"
+              : "font-sans font-light text-[2.5rem] leading-none"
           }`}
         >
           {value}
@@ -89,7 +89,7 @@ export function KpiCard({
       </div>
 
       {subtext && (
-        <span className="relative z-10 font-mono text-[11px] text-muted mt-3 block leading-tight">
+        <span className="relative z-10 font-mono text-[0.6875rem] text-muted mt-3 block leading-tight">
           {subtext}
         </span>
       )}

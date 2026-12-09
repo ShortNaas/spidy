@@ -151,15 +151,15 @@ export function FlowSankey({
       <div className={`flex flex-wrap items-center ${embedded ? "justify-end" : "justify-between"} gap-3 mb-3`}>
         {!embedded && (
           <div className="flex items-center gap-2">
-            <span className="font-sans text-[13px] font-medium text-white">Journey Transitions</span>
-            <span className="font-mono text-[11px] tabular-nums text-muted">
+            <span className="font-sans text-[0.8125rem] font-medium text-white">Journey Transitions</span>
+            <span className="font-mono text-[0.6875rem] tabular-nums text-muted">
               Referrer → Landing → Next Page
             </span>
           </div>
         )}
 
         {/* Legend */}
-        <div className="flex items-center gap-3 text-[11px] font-mono text-muted">
+        <div className="flex items-center gap-3 text-[0.6875rem] font-mono text-muted">
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-white inline-block" /> Referrers
           </span>

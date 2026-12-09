@@ -12,7 +12,7 @@ export interface WordmarkProps {
 export function Wordmark({ href = "/", className = "" }: WordmarkProps) {
   const content = (
     <span
-      className={`font-sans font-semibold text-[18px] tracking-[0.12em] text-white uppercase select-none ${className}`}
+      className={`font-sans font-semibold text-[1.125rem] tracking-[0.12em] text-white uppercase select-none ${className}`}
     >
       SPIDY
     </span>

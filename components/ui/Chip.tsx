@@ -37,7 +37,7 @@ export function Chip({
     dotColor = "bg-danger";
   }
 
-  const padClass = size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-3 py-1 text-[12px]";
+  const padClass = size === "sm" ? "px-2 py-0.5 text-[0.6875rem]" : "px-3 py-1 text-[0.75rem]";
 
   return (
     <span

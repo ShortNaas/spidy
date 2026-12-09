@@ -76,11 +76,11 @@ export function BarChart({
       <div className={`flex items-center ${embedded ? "justify-end" : "justify-between"} gap-3 mb-4`}>
         {!embedded && (title || subtitle) && (
           <div>
-            {title && <span className="font-sans text-[13px] font-medium text-white">{title}</span>}
-            {subtitle && <p className="font-mono text-[11px] text-muted">{subtitle}</p>}
+            {title && <span className="font-sans text-[0.8125rem] font-medium text-white">{title}</span>}
+            {subtitle && <p className="font-mono text-[0.6875rem] text-muted">{subtitle}</p>}
           </div>
         )}
-          <div className="flex items-center gap-2 text-[10px] text-muted font-mono">
+          <div className="flex items-center gap-2 text-[0.625rem] text-muted font-mono">
             <span className="flex items-center gap-1.5">
               <svg width="10" height="10" className="rounded-xs overflow-hidden">
                 <rect width="10" height="10" fill="url(#bar-legend-hatch)" />
@@ -238,7 +238,7 @@ export function BarChart({
 
       {hoveredIdx !== null && (
         <div className="mt-2 text-center">
-          <span className="font-mono text-[11px] text-muted">
+          <span className="font-mono text-[0.6875rem] text-muted">
             {data[hoveredIdx].label}:{" "}
             <span className="text-white font-medium">{data[hoveredIdx].value.toLocaleString()} views</span>
           </span>

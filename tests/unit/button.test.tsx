@@ -19,12 +19,12 @@ describe("Button Primitive", () => {
     expect(html).not.toContain("<button");
   });
 
-  it("applies sm size classes px-3 py-1 text-[12px]", () => {
+  it("applies sm size classes px-3 py-1 text-[0.75rem]", () => {
     const buttonHtml = renderToStaticMarkup(<Button size="sm">Small Button</Button>);
-    expect(buttonHtml).toContain("px-3 py-1 text-[12px]");
+    expect(buttonHtml).toContain("px-3 py-1 text-[0.75rem]");
 
     const linkHtml = renderToStaticMarkup(<Button size="sm" href="/test">Small Link</Button>);
-    expect(linkHtml).toContain("px-3 py-1 text-[12px]");
+    expect(linkHtml).toContain("px-3 py-1 text-[0.75rem]");
   });
 
   it("applies md and lg sizes properly", () => {
@@ -32,7 +32,7 @@ describe("Button Primitive", () => {
     expect(mdHtml).toContain("px-5 py-2.5");
 
     const lgHtml = renderToStaticMarkup(<Button size="lg">Large</Button>);
-    expect(lgHtml).toContain("px-6 py-3 text-[14px]");
+    expect(lgHtml).toContain("px-6 py-3 text-[0.875rem]");
   });
 
   it("handles disabled state identically on both button and link", () => {

@@ -44,7 +44,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
     >
       <p>This is often temporary. Try again in a moment.</p>
       {error.digest && (
-        <p className="mt-3 font-mono text-[12px] tabular-nums">Reference {error.digest}</p>
+        <p className="mt-3 font-mono text-[0.75rem] tabular-nums">Reference {error.digest}</p>
       )}
     </StatusScreen>
   );

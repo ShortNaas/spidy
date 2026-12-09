@@ -70,7 +70,7 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
           <Wordmark href={isDemo ? "/demo" : "/dashboard"} />
 
           {isDemo ? (
-            <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-raised border border-border text-[12px] font-mono text-muted">
+            <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-raised border border-border text-[0.75rem] font-mono text-muted">
               demo.spidy.dev
             </span>
           ) : (
@@ -79,7 +79,7 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
                 <select
                   value={currentSiteId}
                   onChange={(e) => handleSiteChange(e.target.value)}
-                  className="bg-raised border border-border hover:border-border-hover rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-[12px] font-mono text-white outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-canvas cursor-pointer appearance-none pr-7 sm:pr-8 max-w-[110px] sm:max-w-none truncate transition-colors duration-150"
+                  className="bg-raised border border-border hover:border-border-hover rounded-full px-2.5 sm:px-3.5 py-1.5 text-[0.6875rem] sm:text-[0.75rem] font-mono text-white outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-canvas cursor-pointer appearance-none pr-7 sm:pr-8 max-w-[110px] sm:max-w-none truncate transition-colors duration-150"
                   aria-label="Select active site"
                 >
                   {sites.map((s) => (
@@ -161,7 +161,7 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
 
       {/* Active filters pill bar */}
       {(currentCountry || currentPath || currentReferrer) && (
-        <div className="bg-raised/40 border-t border-border px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-2 text-[12px] font-sans">
+        <div className="bg-raised/40 border-t border-border px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-2 text-[0.75rem] font-sans">
           <span className="text-muted">Active Filters:</span>
           {currentCountry && (
             <Chip
