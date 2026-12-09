@@ -31,6 +31,10 @@ export default defineConfig({
     { name: "android-phone", testMatch: /devices\.spec\.ts/, use: { ...devices["Pixel 7"] } },
     { name: "android-tablet", testMatch: /devices\.spec\.ts/, use: { ...devices["Galaxy Tab S9"] } },
     { name: "android-landscape", testMatch: /devices\.spec\.ts/, use: { ...devices["Galaxy S24 landscape"] } },
+    { name: "iphone-se", testMatch: /devices\.spec\.ts/, use: { ...devices["iPhone SE (3rd gen)"] } },
+    { name: "iphone", testMatch: /devices\.spec\.ts/, use: { ...devices["iPhone 15 Pro"] } },
+    { name: "ipad", testMatch: /devices\.spec\.ts/, use: { ...devices["iPad Mini"] } },
+    { name: "ipad-landscape", testMatch: /devices\.spec\.ts/, use: { ...devices["iPad Pro 11 landscape"] } },
   ],
   webServer: {
     command: "./node_modules/.bin/next start -H 127.0.0.1 -p 3000",
