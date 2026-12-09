@@ -287,7 +287,7 @@ export default async function LandingPage() {
               Privacy
             </Link>
             <a
-              href="https://github.com"
+              href="https://github.com/ShortNaas/spidy"
               target="_blank"
               rel="noopener noreferrer"
               className="py-3 -my-3 text-muted hover:text-white transition-colors duration-150"
