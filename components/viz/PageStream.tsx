@@ -19,6 +19,16 @@ export interface PageStreamProps {
   embedded?: boolean;
 }
 
+/** Every UTC day from the first to the last date, so days with no views show as zero, not vanish. */
+export function everyDay(sortedDates: string[]): string[] {
+  const first = Date.parse(`${sortedDates[0]}T00:00:00Z`);
+  const last = Date.parse(`${sortedDates.at(-1)}T00:00:00Z`);
+  if (!Number.isFinite(first) || !Number.isFinite(last)) return sortedDates;
+  const days: string[] = [];
+  for (let t = first; t <= last; t += 86400000) days.push(new Date(t).toISOString().slice(0, 10));
+  return days;
+}
+
 export function PageStream({
   data = [],
   loading = false,
@@ -56,7 +66,7 @@ export function PageStream({
     }
 
     const uniquePaths = Array.from(pathSet).slice(0, 8);
-    const uniqueDates = Array.from(dateSet).sort();
+    const uniqueDates = everyDay(Array.from(dateSet).sort());
 
     if (uniqueDates.length < 2 || uniquePaths.length === 0) {
       return {
