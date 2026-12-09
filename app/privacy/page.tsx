@@ -133,16 +133,16 @@ export default function PrivacyPage() {
             <span>Cookieless, privacy-first web analytics</span>
           </div>
           <div className="flex items-center gap-4 text-label">
-            <Link href="/" className="hover:text-white transition-colors duration-150">
+            <Link href="/" className="py-3 -my-3 hover:text-white transition-colors duration-150">
               Home
             </Link>
-            <Link href="/demo" className="hover:text-white transition-colors duration-150">
+            <Link href="/demo" className="py-3 -my-3 hover:text-white transition-colors duration-150">
               Demo
             </Link>
-            <Link href="/privacy" className="hover:text-white transition-colors duration-150">
+            <Link href="/privacy" className="py-3 -my-3 hover:text-white transition-colors duration-150">
               Privacy
             </Link>
-            <Link href="/login" className="hover:text-white transition-colors duration-150">
+            <Link href="/login" className="py-3 -my-3 hover:text-white transition-colors duration-150">
               Login
             </Link>
           </div>

@@ -280,17 +280,17 @@ export default async function LandingPage() {
           </div>
 
           <div className="flex items-center gap-6 font-mono text-data">
-            <Link href="/demo" className="text-muted hover:text-white transition-colors duration-150">
+            <Link href="/demo" className="py-3 -my-3 text-muted hover:text-white transition-colors duration-150">
               Demo
             </Link>
-            <Link href="/privacy" className="text-muted hover:text-white transition-colors duration-150">
+            <Link href="/privacy" className="py-3 -my-3 text-muted hover:text-white transition-colors duration-150">
               Privacy
             </Link>
             <a
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted hover:text-white transition-colors duration-150"
+              className="py-3 -my-3 text-muted hover:text-white transition-colors duration-150"
             >
               Source
             </a>
