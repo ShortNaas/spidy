@@ -6,14 +6,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-
-function getSafeNextUrl(rawNext: string | null, fallback = "/dashboard"): string {
-  if (!rawNext) return fallback;
-  if (rawNext.startsWith("/") && !rawNext.startsWith("//") && !rawNext.includes("\\")) {
-    return rawNext;
-  }
-  return fallback;
-}
+import { safeNextUrl } from "@/lib/safe-next";
 
 function LoginForm() {
   const [email, setEmail] = useState("");
@@ -22,7 +15,6 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextUrl = getSafeNextUrl(searchParams.get("next"));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -44,7 +36,7 @@ function LoginForm() {
         return;
       }
 
-      router.push(nextUrl);
+      router.push(safeNextUrl(searchParams.get("next"), window.location.origin));
       router.refresh();
     } catch {
       setError("Network error. Please try again.");
