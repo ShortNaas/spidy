@@ -543,16 +543,23 @@ export async function getLiveEvents(siteId: string, windowMinutes = 30): Promise
       AND ts >= ${fiveMinAgo}::timestamptz;
   `) as Array<{ count: number }>;
 
-  // 2. Per-minute views sparkline for last 30 minutes
+  // 2. Per-minute views sparkline: one row per minute, oldest first, current minute last.
+  // Empty minutes come back as 0 so the chart can place each count by position.
   const perMinuteRes = (await sql`
     SELECT
-      date_trunc('minute', ts)::text as minute,
-      count(*)::int as count
-    FROM events
-    WHERE site_id = ${siteId}
-      AND ts >= ${windowStart}::timestamptz
-    GROUP BY minute
-    ORDER BY minute ASC;
+      m::text as minute,
+      count(e.ts)::int as count
+    FROM generate_series(
+      date_trunc('minute', now()) - make_interval(mins => ${windowMinutes - 1}::int),
+      date_trunc('minute', now()),
+      interval '1 minute'
+    ) m
+    LEFT JOIN events e
+      ON e.site_id = ${siteId}
+      AND e.ts >= m
+      AND e.ts < m + interval '1 minute'
+    GROUP BY m
+    ORDER BY m ASC;
   `) as Array<{ minute: string; count: number }>;
 
   // 3. Recent geographic markers with lat/lon for the 3D Globe

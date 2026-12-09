@@ -66,6 +66,12 @@ describe.skipIf(!TEST_DB)("dashboard queries on real-shaped data", () => {
     expect(visits).toEqual({ "t.co": 1, "Direct / None": 2 }); // v1's /b and /c are not Direct
   });
 
+  it("live sparkline has every minute, including empty ones", async () => {
+    const { perMinute, totalViews30Min } = await q.getLiveEvents(siteId, 30);
+    expect(perMinute).toHaveLength(30);
+    expect(totalViews30Min).toBe(5);
+  });
+
   it("daily series counts a multi-page visitor once and reads old days from daily_stats", async () => {
     const series = await q.getTimeseries(siteId, from, now, "day");
     const today = series.at(-1)!;

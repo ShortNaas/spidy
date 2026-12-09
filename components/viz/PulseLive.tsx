@@ -48,7 +48,8 @@ export function PulseLive({
     const coords = dataPoints.map((val, idx) => {
       const x = padX + idx * step;
       const y = height - padY - (val / max) * innerH;
-      const minuteLabel = perMinute[idx]?.minute ? `${perMinute[idx].minute}m ago` : `${30 - idx}m ago`;
+      const ago = dataPoints.length - 1 - idx; // last point is the current minute
+      const minuteLabel = ago === 0 ? "this minute" : `${ago}m ago`;
       return { x, y, val, minuteLabel };
     });
 
