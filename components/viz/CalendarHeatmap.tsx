@@ -68,11 +68,12 @@ export function CalendarHeatmap({
 
   const { weeks, monthLabels, maxViews } = useMemo(() => {
     const dataMap = new Map<string, number>();
-    let max = 1;
     for (const d of data) {
-      dataMap.set(d.date.slice(0, 10), d.views);
-      if (d.views > max) max = d.views;
+      // Hourly series (24h range) repeat a date; add them up instead of keeping the last hour
+      const day = d.date.slice(0, 10);
+      dataMap.set(day, (dataMap.get(day) ?? 0) + d.views);
     }
+    const max = Math.max(1, ...dataMap.values());
 
     // Anchor end date to the last data item or fixed date for deterministic rendering
     const anchorDateStr = data.length > 0 ? data[data.length - 1].date : "2026-10-15";
