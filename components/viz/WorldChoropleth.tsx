@@ -17,7 +17,7 @@ export interface WorldChoroplethProps {
   embedded?: boolean;
 }
 
-interface GeoJsonFeature {
+export interface GeoJsonFeature {
   type: string;
   id?: string;
   properties: {
@@ -25,6 +25,20 @@ interface GeoJsonFeature {
     a2: string; // ISO alpha-2, the form Vercel's x-vercel-ip-country gives
   };
   geometry: Record<string, unknown>;
+}
+
+/**
+ * Matches rows (ISO alpha-2 names) to map shapes. The color scale and legend use matched
+ * rows only, so "Unknown" or a country too small to draw can't wash out the map.
+ */
+export function matchCountries(features: GeoJsonFeature[], data: ItemCount[]) {
+  const codes = new Set(features.map((f) => f.properties.a2));
+  const matched = data.filter((item) => codes.has(item.name.toUpperCase()));
+  return {
+    byA2: new Map(matched.map((item) => [item.name.toUpperCase(), item])),
+    maxVisitors: Math.max(1, ...matched.map((item) => item.visitors)),
+    shownCountries: matched.length,
+  };
 }
 
 export function WorldChoropleth({
@@ -62,18 +76,10 @@ export function WorldChoropleth({
       });
   }, []);
 
-  // Map input data by ISO alpha-2 country code
-  const { countryMap, maxVisitors } = useMemo(() => {
-    const map = new Map<string, { views: number; visitors: number }>();
-    let max = 1;
-
-    for (const item of data) {
-      map.set(item.name.toUpperCase(), { views: item.views, visitors: item.visitors });
-      if (item.visitors > max) max = item.visitors;
-    }
-
-    return { countryMap: map, maxVisitors: max };
-  }, [data]);
+  const { byA2: countryMap, maxVisitors, shownCountries } = useMemo(
+    () => matchCountries(geoFeatures, data),
+    [geoFeatures, data]
+  );
 
   // Natural Earth projection with d3-geo
   const { paths } = useMemo(() => {
@@ -175,7 +181,7 @@ export function WorldChoropleth({
 
       {/* Accessible summary */}
       <div className="sr-only">
-        Geographic density map showing visitor counts across {data.length} countries. Peak country has {maxVisitors.toLocaleString()} visitors.
+        Geographic density map showing visitor counts across {shownCountries} countries. Peak country has {maxVisitors.toLocaleString()} visitors.
       </div>
 
       <div className="w-full overflow-hidden flex items-center justify-center">
