@@ -19,7 +19,7 @@ const DATE_PRESETS = [
   { id: "24h", label: "24h" },
   { id: "7d", label: "7d" },
   { id: "30d", label: "30d" },
-  { id: "12mo", label: "12mo" },
+  { id: "90d", label: "90d" }, // = raw-event retention (lib/rollup.ts); past it, KPIs and charts disagreed
 ];
 
 export function Header({ currentSiteId = "", sites = [], isDemo = false }: HeaderProps) {

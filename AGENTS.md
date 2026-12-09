@@ -135,7 +135,7 @@ One component per file in `/components/viz`. Each takes plain props (no fetching
 
 1. `GlobeLive`: cobe globe, rotating, markers from lat/lon of recent events, pulse on new events.
 2. `FlowSankey`: d3-sankey, referrer -> landing page -> next page, hover highlights a full path.
-3. `CalendarHeatmap`: GitHub-style, daily views, 12 months.
+3. `CalendarHeatmap`: GitHub-style, daily views over the selected range (max 90 days, the raw-event retention).
 4. `HourWeekdayHeatmap`: 7x24 grid.
 5. `PageStream`: streamgraph of top 8 pages over time with hover tooltip.
 6. `PulseLive`: last 30 min, per-minute sparkline plus ticking counter, SSE or 5s polling.
@@ -148,7 +148,7 @@ Design rules: dark background, one accent hue plus a perceptually uniform sequen
 
 ### Agent 6: Dashboard
 
-- Tasks: compose overview page grid, date range picker (24h, 7d, 30d, 12mo, custom), site switcher, filters (country, path, referrer) that update URL search params, server components fetch aggregates, client components render viz.
+- Tasks: compose overview page grid, date range picker (24h, 7d, 30d, 90d, custom; capped at the 90-day raw-event retention so every panel covers the same period), site switcher, filters (country, path, referrer) that update URL search params, server components fetch aggregates, client components render viz.
 - Auth: `middleware.ts` checks signed httpOnly session cookie set by `/login` against `DASHBOARD_PASSWORD` (constant-time compare). Dashboard cookie only; the tracked sites never receive cookies.
 - Exit check: unauthenticated request to dashboard redirects to `/login`; authenticated flow shows all 8 viz with seeded data.
 

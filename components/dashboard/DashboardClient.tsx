@@ -62,8 +62,8 @@ export function DashboardClient({ siteId }: DashboardClientProps) {
     } else if (range === "30d") {
       days = 30;
       intv = "day";
-    } else if (range === "12mo") {
-      days = 365;
+    } else if (range === "90d") {
+      days = 90;
       intv = "day";
     }
 
