@@ -43,7 +43,7 @@ export async function GET(
   const parseResult = statsQuerySchema.safeParse(searchParams);
   if (!parseResult.success) {
     return NextResponse.json(
-      { error: "Invalid query parameters", details: parseResult.error.format() },
+      { error: "Invalid query parameters", details: parseResult.error.issues },
       { status: 400 }
     );
   }

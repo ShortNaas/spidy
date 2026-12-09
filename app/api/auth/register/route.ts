@@ -6,7 +6,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { uniqueViolation } from "@/lib/db-errors";
 
 const registerSchema = z.object({
-  email: z.string().email("Invalid email format").max(255),
+  email: z.email("Invalid email format").max(255),
   password: z
     .string()
     .min(10, "Password must be at least 10 characters")

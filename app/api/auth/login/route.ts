@@ -10,7 +10,7 @@ import {
 import { checkRateLimit } from "@/lib/rate-limit";
 
 const loginSchema = z.object({
-  email: z.string().email("Invalid email format").max(255),
+  email: z.email("Invalid email format").max(255),
   password: z.string().min(1, "Password is required").max(128),
 });
 
