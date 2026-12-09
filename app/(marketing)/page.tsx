@@ -170,13 +170,13 @@ export default async function LandingPage() {
                   <span className="font-mono text-micro text-muted">Embed snippet</span>
                 </div>
                 <h3 className="font-sans font-medium text-title text-white">
-                  Paste the 868-byte tag
+                  Paste the 869-byte tag
                 </h3>
                 <div className="bg-raised border border-border rounded-xl p-3 font-mono text-micro text-white/90 break-all select-all">
                   &lt;script defer src=&quot;https://spidy.dev/a.js&quot; data-site=&quot;your_site_id&quot;&gt;&lt;/script&gt;
                 </div>
                 <div className="font-mono text-micro text-muted">
-                  868 bytes · 0 dependencies · 0 cookies
+                  869 bytes · 0 dependencies · 0 cookies
                 </div>
               </div>
             </div>

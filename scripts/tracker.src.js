@@ -11,20 +11,22 @@
       ? s.src.replace(/\/s\.js(\?.*)?$/, "/api/e").replace(/\/a\.js(\?.*)?$/, "/api/collect")
       : "/api/collect");
   var prev = "";
+  // Only the landing view carries the referrer: document.referrer never changes
+  // on pushState, so later views would credit every click to the first source.
+  var r = "";
+  try {
+    if (d.referrer) {
+      var u = new URL(d.referrer).hostname;
+      if (u && u !== l.hostname) r = u;
+    }
+  } catch (_) {}
 
   function track() {
     var p = l.pathname || "/";
     if (p === prev) return;
     prev = p;
-    var r = "";
-    try {
-      if (d.referrer) {
-        var u = new URL(d.referrer).hostname;
-        if (u && u !== l.hostname) r = u;
-      }
-    } catch (_) {}
-
     var b = JSON.stringify({ site_id: id, path: p, referrer: r });
+    r = "";
     if (n.sendBeacon) {
       n.sendBeacon(ep, b);
     } else {
