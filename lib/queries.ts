@@ -656,8 +656,10 @@ export async function getKpis(siteId: string, from: Date, to: Date): Promise<Kpi
     return { views, visitors, bounceRate, topCountry };
   }
 
-  const current = await calculatePeriodKpis(from, to);
-  const previous = await calculatePeriodKpis(prevFrom, prevTo);
+  const [current, previous] = await Promise.all([
+    calculatePeriodKpis(from, to),
+    calculatePeriodKpis(prevFrom, prevTo),
+  ]);
 
   const calcDelta = (curr: number, prev: number) => {
     if (prev === 0) return curr > 0 ? 100 : 0;
