@@ -298,7 +298,7 @@ export function DashboardGrid({
                 },
                 {
                   key: "views",
-                  header: "Views",
+                  header: "Visits",
                   isNumeric: true,
                   render: (r: ItemCount) => (
                     <span className="text-positive font-semibold">{r.views.toLocaleString()}</span>

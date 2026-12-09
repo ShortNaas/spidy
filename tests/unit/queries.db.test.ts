@@ -60,6 +60,12 @@ describe.skipIf(!TEST_DB)("dashboard queries on real-shaped data", () => {
     expect(links.some((l) => name(l.source) === "t.co" && name(l.target) === "/a")).toBe(true);
   });
 
+  it("referrers count landings, not every view", async () => {
+    const refs = await q.getTopReferrers(siteId, from, now);
+    const visits = Object.fromEntries(refs.map((r) => [r.name, r.views]));
+    expect(visits).toEqual({ "t.co": 1, "Direct / None": 2 }); // v1's /b and /c are not Direct
+  });
+
   it("daily series counts a multi-page visitor once and reads old days from daily_stats", async () => {
     const series = await q.getTimeseries(siteId, from, now, "day");
     const today = series.at(-1)!;

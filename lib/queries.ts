@@ -228,15 +228,21 @@ export async function getTopReferrers(
 
       UNION ALL
 
+      -- Visits: each visitor's landing view (hash rotates daily, so one per visitor-day).
+      -- Counting every view would file internal clicks under their landing source or Direct.
       SELECT
         CASE WHEN referrer = '' OR referrer IS NULL THEN 'Direct / None' ELSE referrer END as name,
         count(*)::int as views,
-        count(DISTINCT visitor)::int as visitors
-      FROM events
-      WHERE site_id = ${siteId}
-        AND ts >= CURRENT_DATE - 90
-        AND ts >= ${fromIso}::timestamptz
-        AND ts <= ${toIso}::timestamptz
+        count(*)::int as visitors
+      FROM (
+        SELECT DISTINCT ON (visitor) visitor, referrer
+        FROM events
+        WHERE site_id = ${siteId}
+          AND ts >= CURRENT_DATE - 90
+          AND ts >= ${fromIso}::timestamptz
+          AND ts <= ${toIso}::timestamptz
+        ORDER BY visitor, ts
+      ) landings
       GROUP BY name
     ) combined
     GROUP BY name
