@@ -26,7 +26,6 @@ function LoginForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (loading) return; // button stays focusable while busy, so ignore repeat submits
     setError(null);
     setLoading(true);
 
@@ -94,9 +93,8 @@ function LoginForm() {
         <Button
           type="submit"
           variant="primary"
-          // aria-disabled, not disabled: a disabled button drops keyboard focus to <body>
-          aria-disabled={loading || undefined}
-          className="w-full mt-2 cursor-pointer aria-disabled:opacity-40 aria-disabled:cursor-wait"
+          busy={loading}
+          className="w-full mt-2"
         >
           {loading ? "Authenticating..." : "Sign in"}
         </Button>

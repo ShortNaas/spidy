@@ -11,6 +11,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   href?: string;
   target?: string;
   rel?: string;
+  /** Work in progress: dimmed and inert like disabled, but keeps keyboard focus (disabled drops it to <body>) */
+  busy?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -24,6 +26,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       href,
       target,
       rel,
+      busy = false,
       ...props
     },
     ref
@@ -71,7 +74,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       sizeClasses = "px-6 py-3 text-body";
     }
 
-    const disabledClasses = disabled ? "opacity-40 cursor-not-allowed pointer-events-none" : "";
+    const disabledClasses = disabled
+      ? "opacity-40 cursor-not-allowed pointer-events-none"
+      : busy
+        ? "opacity-40 cursor-wait"
+        : "";
     const combinedClasses = `${baseClasses} ${variantClasses} ${sizeClasses} ${disabledClasses} ${className}`.trim();
 
     if (href) {
@@ -106,6 +113,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled}
         className={combinedClasses}
         {...props}
+        aria-disabled={busy || props["aria-disabled"] || undefined}
+        aria-busy={busy || undefined}
+        onClick={(e) => {
+          // Also cancels implicit form submission (Enter in a field clicks the submit button)
+          if (busy) {
+            e.preventDefault();
+            return;
+          }
+          props.onClick?.(e);
+        }}
       >
         {children}
       </button>

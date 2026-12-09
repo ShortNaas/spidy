@@ -138,7 +138,7 @@ export default function NewSitePage() {
             <Button
               type="submit"
               variant="primary"
-              disabled={loading}
+              busy={loading}
               className="cursor-pointer"
             >
               {loading ? "Adding site..." : "Add site"}

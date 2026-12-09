@@ -182,7 +182,7 @@ export default function SettingsPage() {
           <Button
             type="submit"
             variant="primary"
-            disabled={pwLoading}
+            busy={pwLoading}
             className="cursor-pointer"
           >
             {pwLoading ? "Updating..." : "Update password"}
@@ -224,7 +224,7 @@ export default function SettingsPage() {
           <Button
             type="submit"
             variant="danger"
-            disabled={delLoading}
+            busy={delLoading}
             className="cursor-pointer"
           >
             {delLoading ? "Deleting account..." : "Permanently delete account"}

@@ -108,7 +108,7 @@ export function RegisterForm() {
             <Button
               type="submit"
               variant="primary"
-              disabled={loading}
+              busy={loading}
               className="w-full mt-2 cursor-pointer"
             >
               {loading ? "Creating account..." : "Create account"}

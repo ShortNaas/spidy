@@ -59,4 +59,11 @@ describe("Button Primitive", () => {
     const html = renderToStaticMarkup(<Button variant="accent">Accent</Button>);
     expect(html).toContain("bg-accent text-canvas");
   });
+
+  it("busy keeps the button focusable: aria-disabled, never disabled", () => {
+    const html = renderToStaticMarkup(<Button busy>Saving…</Button>);
+    expect(html).toContain('aria-disabled="true"');
+    expect(html).toContain('aria-busy="true"');
+    expect(html).not.toMatch(/\sdisabled=""/);
+  });
 });
