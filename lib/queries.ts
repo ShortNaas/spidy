@@ -672,7 +672,7 @@ export async function getKpis(siteId: string, from: Date, to: Date): Promise<Kpi
     deltas: {
       viewsPct: calcDelta(current.views, previous.views),
       visitorsPct: calcDelta(current.visitors, previous.visitors),
-      bounceRatePct: current.bounceRate - previous.bounceRate,
+      bounceRatePct: calcDelta(current.bounceRate, previous.bounceRate), // relative, like the other cards
     },
   };
 }
