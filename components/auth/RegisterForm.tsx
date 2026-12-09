@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Input } from "@/components/ui/Input";
@@ -12,7 +11,6 @@ export function RegisterForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -41,8 +39,8 @@ export function RegisterForm() {
       }
 
       // First-run flow: after registering, redirect to /dashboard/sites/new
-      router.push("/dashboard/sites/new");
-      router.refresh();
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full load: see login page
+      window.location.assign("/dashboard/sites/new");
     } catch {
       setError("Network error. Please try again.");
       setLoading(false);

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Input } from "@/components/ui/Input";
@@ -13,7 +13,6 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -36,8 +35,8 @@ function LoginForm() {
         return;
       }
 
-      router.push(safeNextUrl(searchParams.get("next"), window.location.origin));
-      router.refresh();
+      // Full load: cacheComponents keeps this form mounted (still "Authenticating...") behind the next page
+      window.location.assign(safeNextUrl(searchParams.get("next"), window.location.origin));
     } catch {
       setError("Network error. Please try again.");
       setLoading(false);

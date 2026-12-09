@@ -58,8 +58,8 @@ export function Header({ currentSiteId = "", sites = [], isDemo = false }: Heade
     } catch {
       // Ignore network errors on logout
     }
-    router.push("/login");
-    router.refresh();
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full load drops the signed-out user's cached pages and form state
+    window.location.assign("/login");
   }
 
   return (

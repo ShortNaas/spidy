@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, KeyRound, AlertTriangle } from "lucide-react";
 import { Card } from "@/components/ui/Card";
@@ -10,7 +9,6 @@ import { Button } from "@/components/ui/Button";
 import { SitesCard } from "@/components/settings/SitesCard";
 
 export default function SettingsPage() {
-  const router = useRouter();
 
   // Change password state
   const [currentPassword, setCurrentPassword] = useState("");
@@ -95,8 +93,8 @@ export default function SettingsPage() {
       }
 
       // Successfully deleted, redirect to home/register
-      router.push("/register");
-      router.refresh();
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full load drops the deleted account's cached pages
+      window.location.assign("/register");
     } catch {
       setDelError("Network error. Please try again.");
       setDelLoading(false);
