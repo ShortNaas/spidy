@@ -57,12 +57,8 @@ export async function performRollup(targetDateStr?: string): Promise<RollupResul
   const deletedOldEvents = Array.isArray(deleteRes) ? deleteRes.length : 0;
 
   // 3. Clean up expired sessions and old auth_attempts (older than 1 day)
-  try {
-    await sql`DELETE FROM sessions WHERE expires_at < now();`;
-    await sql`DELETE FROM auth_attempts WHERE ts < (now() - INTERVAL '1 day');`;
-  } catch {
-    // If tables are not provisioned in older branch schemas
-  }
+  await sql`DELETE FROM sessions WHERE expires_at < now();`;
+  await sql`DELETE FROM auth_attempts WHERE ts < (now() - INTERVAL '1 day');`;
 
   return {
     date,
