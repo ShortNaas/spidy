@@ -24,11 +24,11 @@ export function StatusScreen({ title, aside, children, actions }: StatusScreenPr
       <div className="relative z-10 w-full max-w-[440px] flex flex-col items-center text-center">
         <Wordmark href="/" className="text-[1.375rem]" />
 
-        <h1 className="mt-12 font-semibold text-[2rem] sm:text-[2.25rem] leading-[1.15] tracking-[-0.02em] text-white text-balance">
+        <h1 className="mt-12 font-semibold text-heading leading-[1.15] tracking-[-0.02em] text-white text-balance">
           {title} <span className="text-muted font-normal">{aside}</span>
         </h1>
 
-        <div className="mt-4 text-[0.875rem] leading-relaxed text-muted max-w-[34ch]">{children}</div>
+        <div className="mt-4 text-body leading-relaxed text-muted max-w-[34ch]">{children}</div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{actions}</div>
       </div>

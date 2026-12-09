@@ -171,15 +171,15 @@ export function CalendarHeatmap({
       <div className={`flex flex-wrap items-center ${embedded ? "justify-end" : "justify-between"} gap-3 mb-4`}>
         {!embedded && (
           <div className="flex items-center gap-2">
-            <span className="font-sans text-[0.8125rem] font-medium text-white">12-Month Activity</span>
-            <span className="font-mono text-[0.6875rem] tabular-nums text-muted">
+            <span className="font-sans text-label font-medium text-white">12-Month Activity</span>
+            <span className="font-mono text-micro tabular-nums text-muted">
               {totalViews.toLocaleString()} total pageviews
             </span>
           </div>
         )}
 
         {/* 4-Swatch Legend per DESIGN.md */}
-        <div className="flex items-center gap-2 text-[0.625rem] text-muted font-mono">
+        <div className="flex items-center gap-2 text-micro text-muted font-mono">
           <span>Less</span>
           <span className="w-3 h-3 rounded-[3px] overflow-hidden inline-block" title="Hatched Light (35%)">
             <svg width="12" height="12">

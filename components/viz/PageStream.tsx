@@ -165,13 +165,13 @@ export function PageStream({
       <div className={`flex flex-wrap items-center ${embedded ? "justify-end" : "justify-between"} gap-3 mb-3`}>
         {!embedded && (
           <div className="flex items-center gap-2">
-            <span className="font-sans text-[0.8125rem] font-medium text-white">Page Trajectory</span>
-            <span className="font-mono text-[0.6875rem] text-muted">Top 8 Pages Stream</span>
+            <span className="font-sans text-label font-medium text-white">Page Trajectory</span>
+            <span className="font-mono text-micro text-muted">Top 8 Pages Stream</span>
           </div>
         )}
 
         {/* Legend */}
-        <div role="group" aria-label="Highlight a page" className="flex flex-wrap items-center gap-1.5 text-[0.6875rem] font-mono">
+        <div role="group" aria-label="Highlight a page" className="flex flex-wrap items-center gap-1.5 text-micro font-mono">
           {paths.map((p, idx) => {
             const item = palette[idx % palette.length] || CATEGORICAL_PALETTE[idx % 8];
             const isHovered = hoveredPath === p;

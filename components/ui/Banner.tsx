@@ -24,7 +24,7 @@ export function Banner({
 }: BannerProps) {
   return (
     <div
-      className={`min-h-9 py-1 px-4 rounded-full bg-surface border border-border flex items-center justify-between gap-3 text-[0.8125rem] font-sans select-none ${className}`}
+      className={`min-h-9 py-1 px-4 rounded-full bg-surface border border-border flex items-center justify-between gap-3 text-label font-sans select-none ${className}`}
     >
       <div className="flex items-center gap-2 text-white min-w-0">
         <span className="w-2 h-2 rounded-full border border-white/70 shrink-0" aria-hidden="true" />

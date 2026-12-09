@@ -159,7 +159,7 @@ export function DashboardClient({ siteId }: DashboardClientProps) {
       {error && (
         <div
           role="alert"
-          className="bg-danger/10 border border-danger/30 text-danger rounded-3xl p-4 flex items-center justify-between gap-4 font-sans text-[0.8125rem]"
+          className="bg-danger/10 border border-danger/30 text-danger rounded-3xl p-4 flex items-center justify-between gap-4 font-sans text-label"
         >
           <div className="flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />

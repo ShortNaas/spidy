@@ -28,7 +28,7 @@ typography:
     letterSpacing: "-0.03em"
   heading:
     fontFamily: "var(--font-sans), system-ui, sans-serif"
-    fontSize: "2.25rem"
+    fontSize: "clamp(2rem, 1.6rem + 1.5vw, 2.25rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.02em"
@@ -59,6 +59,18 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
+  label:
+    fontFamily: "var(--font-sans), system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 500
+  live:
+    fontFamily: "var(--font-mono), ui-monospace, monospace"
+    fontSize: "2rem"
+    fontWeight: 500
+  micro:
+    fontFamily: "var(--font-mono), ui-monospace, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 400
 rounded:
   sm: "8px"
   md: "12px"
@@ -167,12 +179,17 @@ Sans: **Poppins** (400, 500, 600, plus 300 for KPI). Mono: **Geist Mono**. Both 
 | Role | Size | Weight | Notes |
 |---|---|---|---|
 | Display | clamp(44px, 6vw, 72px) | 600 | Landing hero. Two-tone: white then muted. |
-| Heading | 36px | 600 | Section and page titles (NEXORA "Heading 36px Semibold"). |
+| Heading | clamp(32px, …, 36px) | 600 | Section and page titles (NEXORA "Heading 36px Semibold"); 32px on phones. |
 | Subheading | 24px | 400 | Often in muted, or the muted half of a two-tone line. |
 | Title | 16px | 500 | Panel headings. |
 | Body | 14px | 400 | Copy and form text. |
+| Label | 13px | 500 | Buttons, tabs, tags, field and KPI labels (Sentence Case Rule). |
 | KPI | 40px | 300 | Big static numbers. |
+| Live | 32px | 500 mono | Live counters; a step under KPI because mono runs wide. |
 | Data | 12px | 500 mono | Live numbers, table cells, timestamps, paths, code. |
+| Micro | 11px | 400 mono | Chart legends and axis labels in HTML, captions under KPIs. (SVG chart text draws at 10px inside the chart.) |
+
+Each role is a Tailwind token in `app/globals.css` (`text-display` … `text-micro`), set in rem so text follows the browser's font-size setting. Use the token, never a pixel value. The wordmark (18px, 22px on auth and status screens) is a logo, not a role, and keeps its own size.
 
 ### Named Rules
 **The Two-Tone Headline Rule.** Hero and section headlines split into a white lead and a muted continuation, as in the NEXORA references.

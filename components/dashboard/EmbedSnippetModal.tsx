@@ -202,7 +202,7 @@ export function EmbedSnippetModal({
               <div className="flex items-center justify-between gap-4">
                 <h3
                   id="embed-snippet-title"
-                  className="font-sans font-medium text-[1rem] text-white"
+                  className="font-sans font-medium text-title text-white"
                 >
                   Embed Analytics Tracker
                 </h3>
@@ -217,12 +217,12 @@ export function EmbedSnippetModal({
               </div>
 
               {/* Explanatory text */}
-              <p className="text-[0.8125rem] text-muted leading-relaxed font-sans">
+              <p className="text-label text-muted leading-relaxed font-sans">
                 Add this lightweight script tag (&lt;1 KB) to your website&apos;s &lt;head&gt; or before &lt;/body&gt;. Zero cookies, no device fingerprints, raw IPs never stored.
               </p>
 
               {/* Snippet in Raised block with mono text */}
-              <div className="bg-raised border border-border rounded-xl p-3.5 font-mono text-[0.75rem] text-white break-all select-all leading-relaxed">
+              <div className="bg-raised border border-border rounded-xl p-3.5 font-mono text-data text-white break-all select-all leading-relaxed">
                 <code ref={codeRef} data-testid="embed-snippet">
                   {embedSnippet}
                 </code>
@@ -230,7 +230,7 @@ export function EmbedSnippetModal({
 
               {/* Inline error if copy failed */}
               {copyError && (
-                <p role="alert" className="text-[0.75rem] font-sans text-danger">
+                <p role="alert" className="text-data font-sans text-danger">
                   {copyError}
                 </p>
               )}

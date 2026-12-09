@@ -185,15 +185,15 @@ export function WorldChoropleth({
       <div className={`flex flex-wrap items-center ${embedded ? "justify-end" : "justify-between"} gap-3 mb-3 z-10`}>
         {!embedded && (
           <div className="flex items-center gap-2">
-            <span className="font-sans text-[0.8125rem] font-medium text-white">Geographic Density</span>
-            <span className="font-mono text-[0.6875rem] text-muted">
+            <span className="font-sans text-label font-medium text-white">Geographic Density</span>
+            <span className="font-mono text-micro text-muted">
               Natural Earth Projection
             </span>
           </div>
         )}
 
         {/* Ember Ramp Legend */}
-        <div className="flex items-center gap-2 text-[0.625rem] text-muted font-mono">
+        <div className="flex items-center gap-2 text-micro text-muted font-mono">
           <span>0</span>
           <span className="w-3 h-3 rounded-[3px] bg-raised border border-border" title="Empty (0)" />
           <span className="w-3 h-3 rounded-[3px] overflow-hidden inline-block" title="Low (35% hatch)">

@@ -55,6 +55,18 @@
   --radius-3xl: 24px;
   --radius-4xl: 32px;
   --radius-full: 9999px;
+
+  /* Type roles (DESIGN.md typography). Size only; leading stays per element. */
+  --text-micro: 0.6875rem; /* mono chart ticks, legends, metadata */
+  --text-data: 0.75rem; /* mono values and labels */
+  --text-label: 0.8125rem; /* buttons, tabs, tags, field labels (Sentence Case Rule) */
+  --text-body: 0.875rem; /* copy and form text */
+  --text-title: 1rem; /* card titles, lead copy */
+  --text-subheading: 1.5rem;
+  --text-heading: clamp(2rem, 1.6rem + 1.5vw, 2.25rem); /* page and section headings */
+  --text-live: 2rem; /* mono live counters; smaller than kpi because mono runs wide */
+  --text-kpi: 2.5rem;
+  --text-display: clamp(2.75rem, 6vw, 4.5rem); /* landing hero */
 }
 
 html {

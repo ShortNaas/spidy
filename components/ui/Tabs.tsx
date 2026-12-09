@@ -24,7 +24,7 @@ export function Tabs({
   className = "",
   size = "md",
 }: TabsProps) {
-  const padClass = size === "sm" ? "px-3 py-1 text-[0.75rem]" : "px-4 py-1.5 text-[0.8125rem]";
+  const padClass = size === "sm" ? "px-3 py-1 text-data" : "px-4 py-1.5 text-label";
 
   return (
     <div

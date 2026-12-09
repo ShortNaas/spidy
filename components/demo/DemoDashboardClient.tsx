@@ -210,7 +210,7 @@ export function DemoDashboardClient() {
         />
       </main>
 
-      <footer className="border-t border-border py-6 text-center text-[0.75rem] text-muted font-sans">
+      <footer className="border-t border-border py-6 text-center text-data text-muted font-sans">
         Spidy · Self-Hosted Privacy Analytics · Cookieless & No IP Storage
       </footer>
     </div>

@@ -95,13 +95,13 @@ export default function NewSitePage() {
       <div className="mb-8">
         <Link
           href="/dashboard"
-          className="text-[0.8125rem] font-sans text-muted hover:text-white transition-colors duration-150 inline-flex items-center gap-1.5 mb-4 group"
+          className="text-label font-sans text-muted hover:text-white transition-colors duration-150 inline-flex items-center gap-1.5 mb-4 group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform duration-150 group-hover:-translate-x-0.5" />
           <span>Back to dashboard</span>
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight text-white">Add New Site</h1>
-        <p className="text-[0.8125rem] text-muted mt-1">
+        <p className="text-label text-muted mt-1">
           Register a domain to start tracking cookieless, privacy-friendly analytics.
         </p>
       </div>
@@ -115,7 +115,7 @@ export default function NewSitePage() {
           <form onSubmit={handleCreateSite} className="space-y-5 mt-2">
             {error && (
               <div
-                className="bg-danger/10 border border-danger/30 text-danger text-[0.75rem] px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
+                className="bg-danger/10 border border-danger/30 text-danger text-data px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
                 role="alert"
               >
                 {error}
@@ -155,7 +155,7 @@ export default function NewSitePage() {
             {/* Live Verification Indicator */}
             <div className="space-y-2.5">
               <div className="flex items-center gap-2">
-                <span className="text-[0.6875rem] font-mono uppercase tracking-wider text-muted font-semibold">
+                <span className="text-micro font-mono uppercase tracking-wider text-muted font-semibold">
                   Connection Status
                 </span>
               </div>
@@ -178,12 +178,12 @@ export default function NewSitePage() {
                     </span>
                   )}
                   <div>
-                    <p className="text-[0.8125rem] font-medium font-sans">
+                    <p className="text-label font-medium font-sans">
                       {hasReceivedEvent
                         ? "First pageview received!"
                         : "Waiting for first pageview..."}
                     </p>
-                    <p className="text-[0.75rem] text-muted font-sans mt-0.5">
+                    <p className="text-data text-muted font-sans mt-0.5">
                       {hasReceivedEvent
                         ? "Your site is actively sending privacy-first analytics."
                         : "Load your website in a browser or trigger a pageview to confirm."}
@@ -220,7 +220,7 @@ export default function NewSitePage() {
             <div className="pt-2 flex items-center justify-between border-t border-border">
               <Link
                 href={`/dashboard/sites/${createdSite.id}`}
-                className="text-[0.8125rem] font-sans text-muted hover:text-white transition-colors duration-150"
+                className="text-label font-sans text-muted hover:text-white transition-colors duration-150"
               >
                 Skip to dashboard →
               </Link>

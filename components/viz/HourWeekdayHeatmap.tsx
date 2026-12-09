@@ -115,15 +115,15 @@ export function HourWeekdayHeatmap({
       <div className={`flex flex-wrap items-center ${embedded ? "justify-end" : "justify-between"} gap-3 mb-4`}>
         {!embedded && (
           <div className="flex items-center gap-2">
-            <span className="font-sans text-[0.8125rem] font-medium text-white">Hourly Seasonality</span>
-            <span className="font-mono text-[0.6875rem] tabular-nums text-muted">
+            <span className="font-sans text-label font-medium text-white">Hourly Seasonality</span>
+            <span className="font-mono text-micro tabular-nums text-muted">
               7 Days × 24 Hours (UTC)
             </span>
           </div>
         )}
 
         {/* 4-Swatch Legend */}
-        <div className="flex items-center gap-2 text-[0.625rem] text-muted font-mono">
+        <div className="flex items-center gap-2 text-micro text-muted font-mono">
           <span>Low</span>
           <div className="w-3 h-3 rounded-[3px] bg-raised relative overflow-hidden border border-white/10" title="Hatched Light (35%)">
             <div className="absolute inset-0 hatch-accent opacity-35" />
@@ -149,7 +149,7 @@ export function HourWeekdayHeatmap({
             {HOURS.map((h) => (
               <div
                 key={h}
-                className="flex-1 text-center text-[0.625rem] font-mono text-muted select-none"
+                className="flex-1 text-center text-micro font-mono text-muted select-none"
               >
                 {h % 3 === 0 ? `${h.toString().padStart(2, "0")}` : "·"}
               </div>
@@ -160,7 +160,7 @@ export function HourWeekdayHeatmap({
           <div className="flex flex-col gap-1.5">
             {WEEKDAYS.map((dayName, dayIndex) => (
               <div key={dayName} className="flex items-center gap-1.5">
-                <span className="w-9 text-[0.625rem] font-mono text-muted select-none text-right pr-1">
+                <span className="w-9 text-micro font-mono text-muted select-none text-right pr-1">
                   {dayName}
                 </span>
 

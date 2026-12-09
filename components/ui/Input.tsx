@@ -18,7 +18,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full space-y-1.5 font-sans">
         {label && (
-          <label htmlFor={inputId} className="block text-[0.8125rem] font-medium text-white/90">
+          <label htmlFor={inputId} className="block text-label font-medium text-white/90">
             {label}
           </label>
         )}
@@ -47,11 +47,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error ? (
-          <p id={messageId} className="text-[0.75rem] text-danger font-sans leading-none">
+          <p id={messageId} className="text-data text-danger font-sans leading-none">
             {error}
           </p>
         ) : hint ? (
-          <p id={messageId} className="text-[0.75rem] text-muted font-sans leading-none">
+          <p id={messageId} className="text-data text-muted font-sans leading-none">
             {hint}
           </p>
         ) : null}

@@ -43,7 +43,7 @@ export function Toast({ message, isOpen, onDismiss, duration = 2000 }: ToastProp
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-auto bg-raised border border-border text-white text-[0.8125rem] font-sans font-medium rounded-full px-4 py-2 flex items-center gap-2.5 shadow-xl transition-all duration-150 animate-in fade-in"
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-auto bg-raised border border-border text-white text-label font-sans font-medium rounded-full px-4 py-2 flex items-center gap-2.5 shadow-xl transition-all duration-150 animate-in fade-in"
     >
       <span
         className="w-2 h-2 rounded-full border border-white/60 bg-transparent shrink-0"

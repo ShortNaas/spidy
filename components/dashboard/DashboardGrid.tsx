@@ -133,7 +133,7 @@ export function DashboardGrid({
           >
             <div className="space-y-3 pt-1">
               {devices.slice(0, 3).map((d) => (
-                <div key={d.name} className="flex justify-between items-center text-[0.8125rem] font-sans">
+                <div key={d.name} className="flex justify-between items-center text-label font-sans">
                   <span className="text-muted capitalize">{d.name}</span>
                   <span className="text-white font-mono tabular-nums">{d.views.toLocaleString()}</span>
                 </div>
@@ -231,7 +231,7 @@ export function DashboardGrid({
                   key: "name",
                   header: "Path",
                   render: (p: ItemCount) => (
-                    <span className="font-mono text-[0.75rem] text-white truncate max-w-[170px] inline-block" title={p.name}>
+                    <span className="font-mono text-data text-white truncate max-w-[170px] inline-block" title={p.name}>
                       {p.name}
                     </span>
                   ),
@@ -291,7 +291,7 @@ export function DashboardGrid({
                   key: "name",
                   header: "Referrer",
                   render: (r: ItemCount) => (
-                    <span className="font-mono text-[0.75rem] text-white truncate max-w-[170px] inline-block" title={r.name}>
+                    <span className="font-mono text-data text-white truncate max-w-[170px] inline-block" title={r.name}>
                       {r.name}
                     </span>
                   ),

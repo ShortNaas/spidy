@@ -62,13 +62,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       variantClasses = "w-10 h-10 rounded-full bg-raised border border-border text-text hover:border-border-hover hover:text-white p-0 shrink-0";
     }
 
-    let sizeClasses = "px-5 py-2.5 text-[0.8125rem]";
+    let sizeClasses = "px-5 py-2.5 text-label";
     if (variant === "icon") {
-      sizeClasses = "text-[0.8125rem]";
+      sizeClasses = "text-label";
     } else if (size === "sm") {
-      sizeClasses = "px-3 py-1 text-[0.75rem]";
+      sizeClasses = "px-3 py-1 text-data";
     } else if (size === "lg") {
-      sizeClasses = "px-6 py-3 text-[0.875rem]";
+      sizeClasses = "px-6 py-3 text-body";
     }
 
     const disabledClasses = disabled ? "opacity-40 cursor-not-allowed pointer-events-none" : "";

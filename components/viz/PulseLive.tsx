@@ -98,20 +98,20 @@ export function PulseLive({
               <span className="animate-live-pulse absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
             </span>
-            <span className="font-sans text-[0.8125rem] font-medium text-white">Active Now</span>
+            <span className="font-sans text-label font-medium text-white">Active Now</span>
           </div>
-          <div className="text-[2.25rem] font-mono font-medium tabular-nums text-white tracking-tight leading-none">
+          <div className="text-live font-mono font-medium tabular-nums text-white tracking-tight leading-none">
             {activeVisitors.toLocaleString()}
           </div>
-          <div className="text-[0.6875rem] font-mono text-muted mt-1.5">visitors in last 5 min</div>
+          <div className="text-micro font-mono text-muted mt-1.5">visitors in last 5 min</div>
         </div>
 
         <div className="text-right">
-          <div className="font-sans text-[0.75rem] text-muted">Past 30 min</div>
+          <div className="font-sans text-data text-muted">Past 30 min</div>
           <div className="text-xl font-mono font-semibold tabular-nums text-white mt-0.5">
             {totalViews.toLocaleString()}
           </div>
-          <div className="text-[0.6875rem] font-mono text-muted mt-1">total views</div>
+          <div className="text-micro font-mono text-muted mt-1">total views</div>
         </div>
       </div>
 
@@ -227,7 +227,7 @@ export function PulseLive({
           </div>
         )}
 
-        <div className="flex justify-between items-center text-[0.625rem] font-mono text-muted mt-1.5">
+        <div className="flex justify-between items-center text-micro font-mono text-muted mt-1.5">
           <span>30m ago</span>
           <span>15m ago</span>
           <span>Just now</span>

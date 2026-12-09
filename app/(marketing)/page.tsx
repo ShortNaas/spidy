@@ -42,13 +42,13 @@ export default async function LandingPage() {
             <div className="hidden sm:flex items-center gap-1">
               <Link
                 href="/demo"
-                className="px-3 py-1 rounded-full text-[0.8125rem] font-sans font-medium text-muted hover:text-white hover:bg-white/5 transition-colors duration-150"
+                className="px-3 py-1 rounded-full text-label font-sans font-medium text-muted hover:text-white hover:bg-white/5 transition-colors duration-150"
               >
                 Demo
               </Link>
               <Link
                 href="/privacy"
-                className="px-3 py-1 rounded-full text-[0.8125rem] font-sans font-medium text-muted hover:text-white hover:bg-white/5 transition-colors duration-150"
+                className="px-3 py-1 rounded-full text-label font-sans font-medium text-muted hover:text-white hover:bg-white/5 transition-colors duration-150"
               >
                 Privacy
               </Link>
@@ -89,13 +89,13 @@ export default async function LandingPage() {
               </div>
 
               {/* Two-Tone Headline */}
-              <h1 className="font-sans font-semibold text-[2.75rem] sm:text-[3.75rem] lg:text-[4.25rem] leading-[1.08] tracking-tight">
+              <h1 className="font-sans font-semibold text-display leading-[1.08] tracking-tight">
                 <span className="text-white block">Clean web telemetry.</span>
                 <span className="text-muted block font-normal">Without surveillance.</span>
               </h1>
 
               {/* One Muted Sentence */}
-              <p className="font-sans text-[0.9375rem] sm:text-[1.0625rem] text-muted max-w-xl leading-relaxed">
+              <p className="font-sans text-title text-muted max-w-xl leading-relaxed">
                 No cookies, no IP addresses stored, and no consent banners needed. Fast, cookieless telemetry designed for site owners who respect their visitors.
               </p>
 
@@ -136,7 +136,7 @@ export default async function LandingPage() {
         <section className="space-y-12">
           <div className="space-y-3 text-left">
             <Tag>How it works</Tag>
-            <h2 className="font-sans font-semibold text-[2rem] sm:text-[2.5rem] text-white tracking-tight">
+            <h2 className="font-sans font-semibold text-heading text-white tracking-tight">
               Integration in seconds. <span className="text-muted font-normal">No build steps or bloat.</span>
             </h2>
           </div>
@@ -146,15 +146,15 @@ export default async function LandingPage() {
             <div className="relative bg-surface border border-border rounded-3xl p-6 sheen flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-raised border border-border text-white text-[0.6875rem] font-mono flex items-center justify-center font-medium">
+                  <span className="w-6 h-6 rounded-full bg-raised border border-border text-white text-micro font-mono flex items-center justify-center font-medium">
                     01
                   </span>
-                  <span className="font-mono text-[0.6875rem] text-muted">Register site</span>
+                  <span className="font-mono text-micro text-muted">Register site</span>
                 </div>
-                <h3 className="font-sans font-medium text-[1rem] text-white">
+                <h3 className="font-sans font-medium text-title text-white">
                   Add your domain
                 </h3>
-                <p className="font-sans text-[0.8125rem] text-muted leading-relaxed">
+                <p className="font-sans text-label text-muted leading-relaxed">
                   Register your website domain in the dashboard to receive your unique, permanent public site identifier.
                 </p>
               </div>
@@ -164,18 +164,18 @@ export default async function LandingPage() {
             <div className="relative bg-surface border border-border rounded-3xl p-6 sheen flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-raised border border-border text-white text-[0.6875rem] font-mono flex items-center justify-center font-medium">
+                  <span className="w-6 h-6 rounded-full bg-raised border border-border text-white text-micro font-mono flex items-center justify-center font-medium">
                     02
                   </span>
-                  <span className="font-mono text-[0.6875rem] text-muted">Embed snippet</span>
+                  <span className="font-mono text-micro text-muted">Embed snippet</span>
                 </div>
-                <h3 className="font-sans font-medium text-[1rem] text-white">
+                <h3 className="font-sans font-medium text-title text-white">
                   Paste the 868-byte tag
                 </h3>
-                <div className="bg-raised border border-border rounded-xl p-3 font-mono text-[0.6875rem] text-white/90 break-all select-all">
+                <div className="bg-raised border border-border rounded-xl p-3 font-mono text-micro text-white/90 break-all select-all">
                   &lt;script defer src=&quot;https://spidy.dev/a.js&quot; data-site=&quot;your_site_id&quot;&gt;&lt;/script&gt;
                 </div>
-                <div className="font-mono text-[0.6875rem] text-muted">
+                <div className="font-mono text-micro text-muted">
                   868 bytes · 0 dependencies · 0 cookies
                 </div>
               </div>
@@ -185,15 +185,15 @@ export default async function LandingPage() {
             <div className="relative bg-surface border border-border rounded-3xl p-6 sheen flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-raised border border-border text-white text-[0.6875rem] font-mono flex items-center justify-center font-medium">
+                  <span className="w-6 h-6 rounded-full bg-raised border border-border text-white text-micro font-mono flex items-center justify-center font-medium">
                     03
                   </span>
-                  <span className="font-mono text-[0.6875rem] text-muted">Observe telemetry</span>
+                  <span className="font-mono text-micro text-muted">Observe telemetry</span>
                 </div>
-                <h3 className="font-sans font-medium text-[1rem] text-white">
+                <h3 className="font-sans font-medium text-title text-white">
                   Watch live events arrive
                 </h3>
-                <p className="font-sans text-[0.8125rem] text-muted leading-relaxed">
+                <p className="font-sans text-label text-muted leading-relaxed">
                   Real-time pageviews, planetary telemetry, and user flows populate your dashboard within seconds.
                 </p>
               </div>
@@ -205,44 +205,44 @@ export default async function LandingPage() {
         <section className="space-y-12">
           <div className="space-y-3 text-left">
             <Tag>Privacy</Tag>
-            <h2 className="font-sans font-semibold text-[2rem] sm:text-[2.5rem] text-white tracking-tight">
+            <h2 className="font-sans font-semibold text-heading text-white tracking-tight">
               Architectural guarantee. <span className="text-muted font-normal">Backed by code, not policy.</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-surface border border-border rounded-3xl p-6 sheen space-y-3">
-              <span className="font-mono text-[0.75rem] text-white font-medium block">
+              <span className="font-mono text-data text-white font-medium block">
                 Daily Salted Hash
               </span>
-              <p className="font-sans text-[0.8125rem] text-muted leading-relaxed">
+              <p className="font-sans text-label text-muted leading-relaxed">
                 Raw IP addresses are never stored; daily salted SHA-256 hashes rotate at UTC midnight to make cross-day visitor linkage mathematically impossible.
               </p>
             </div>
 
             <div className="bg-surface border border-border rounded-3xl p-6 sheen space-y-3">
-              <span className="font-mono text-[0.75rem] text-white font-medium block">
+              <span className="font-mono text-data text-white font-medium block">
                 No Visitor Cookies
               </span>
-              <p className="font-sans text-[0.8125rem] text-muted leading-relaxed">
+              <p className="font-sans text-label text-muted leading-relaxed">
                 Tracked website visitors never receive cookies or localStorage tokens; zero cookie consent banners needed anywhere on your site.
               </p>
             </div>
 
             <div className="bg-surface border border-border rounded-3xl p-6 sheen space-y-3">
-              <span className="font-mono text-[0.75rem] text-white font-medium block">
+              <span className="font-mono text-data text-white font-medium block">
                 Referrer Hostname Only
               </span>
-              <p className="font-sans text-[0.8125rem] text-muted leading-relaxed">
+              <p className="font-sans text-label text-muted leading-relaxed">
                 All URL query strings and hash fragments are stripped before storage to prevent accidental personal data leakage.
               </p>
             </div>
 
             <div className="bg-surface border border-border rounded-3xl p-6 sheen space-y-3">
-              <span className="font-mono text-[0.75rem] text-white font-medium block">
+              <span className="font-mono text-data text-white font-medium block">
                 Do Not Track Honored
               </span>
-              <p className="font-sans text-[0.8125rem] text-muted leading-relaxed">
+              <p className="font-sans text-label text-muted leading-relaxed">
                 Honors navigator.doNotTrack with zero network requests; raw event logs are automatically pruned after 90 days.
               </p>
             </div>
@@ -251,7 +251,7 @@ export default async function LandingPage() {
 
         {/* 6. Closing: Large Two-Tone Line, The Two Buttons Again */}
         <section className="py-12 text-left space-y-8">
-          <h2 className="font-sans font-semibold text-[2.25rem] sm:text-[3rem] text-white tracking-tight leading-tight max-w-3xl">
+          <h2 className="font-sans font-semibold text-heading text-white tracking-tight leading-tight max-w-3xl">
             <span className="block">Analytics you actually enjoy looking at.</span>
             <span className="text-muted block font-normal">Built for owners who respect their visitors.</span>
           </h2>
@@ -276,10 +276,10 @@ export default async function LandingPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <Wordmark href="/" />
-            <span className="text-muted font-mono text-[0.6875rem]">· Cookieless Web Analytics</span>
+            <span className="text-muted font-mono text-micro">· Cookieless Web Analytics</span>
           </div>
 
-          <div className="flex items-center gap-6 font-mono text-[0.75rem]">
+          <div className="flex items-center gap-6 font-mono text-data">
             <Link href="/demo" className="text-muted hover:text-white transition-colors duration-150">
               Demo
             </Link>

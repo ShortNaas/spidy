@@ -35,7 +35,7 @@ export function DeltaBadge({
       <span
         role="status"
         aria-label={ariaLabel}
-        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border border-border bg-raised text-muted text-[0.75rem] font-mono tabular-nums font-medium ${className}`}
+        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border border-border bg-raised text-muted text-data font-mono tabular-nums font-medium ${className}`}
       >
         {displayText}
       </span>
@@ -48,7 +48,7 @@ export function DeltaBadge({
       <span
         role="status"
         aria-label="0 percent change versus previous period"
-        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-border bg-raised text-muted text-[0.75rem] font-mono tabular-nums font-medium ${className}`}
+        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-border bg-raised text-muted text-data font-mono tabular-nums font-medium ${className}`}
       >
         <Minus className="w-3 h-3 shrink-0" aria-hidden="true" />
         <span>0%</span>
@@ -84,7 +84,7 @@ export function DeltaBadge({
     <span
       role="status"
       aria-label={ariaLabel}
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[0.75rem] font-mono tabular-nums font-medium ${badgeStyle} ${className}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-data font-mono tabular-nums font-medium ${badgeStyle} ${className}`}
     >
       <ArrowIcon className="w-3 h-3 shrink-0" aria-hidden="true" />
       <span>{displayText}</span>

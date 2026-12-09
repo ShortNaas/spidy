@@ -108,13 +108,13 @@ export default function SettingsPage() {
       <div>
         <Link
           href="/dashboard"
-          className="text-[0.8125rem] font-sans text-muted hover:text-white transition-colors duration-150 inline-flex items-center gap-1.5 mb-4 group"
+          className="text-label font-sans text-muted hover:text-white transition-colors duration-150 inline-flex items-center gap-1.5 mb-4 group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform duration-150 group-hover:-translate-x-0.5" />
           <span>Back to dashboard</span>
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight text-white">Account Settings</h1>
-        <p className="text-[0.8125rem] text-muted mt-1">
+        <p className="text-label text-muted mt-1">
           Manage your account credentials and security preferences.
         </p>
       </div>
@@ -128,7 +128,7 @@ export default function SettingsPage() {
         <form onSubmit={handlePasswordChange} className="space-y-4 mt-2">
           {pwError && (
             <div
-              className="bg-danger/10 border border-danger/30 text-danger text-[0.75rem] px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
+              className="bg-danger/10 border border-danger/30 text-danger text-data px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
               role="alert"
             >
               {pwError}
@@ -137,7 +137,7 @@ export default function SettingsPage() {
 
           {pwSuccess && (
             <div
-              className="bg-positive/10 border border-positive/30 text-positive text-[0.75rem] px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
+              className="bg-positive/10 border border-positive/30 text-positive text-data px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
               role="status"
             >
               {pwSuccess}
@@ -198,13 +198,13 @@ export default function SettingsPage() {
         subtitle="Permanently remove your account, sites, and analytics events"
       >
         <form onSubmit={handleDeleteAccount} className="space-y-4 mt-2">
-          <p className="text-[0.8125rem] text-muted leading-relaxed">
+          <p className="text-label text-muted leading-relaxed">
             Permanently delete your account, your registered sites, all tracking sessions, and all collected analytics events. This action cannot be undone.
           </p>
 
           {delError && (
             <div
-              className="bg-danger/10 border border-danger/30 text-danger text-[0.75rem] px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
+              className="bg-danger/10 border border-danger/30 text-danger text-data px-3.5 py-2.5 rounded-xl font-mono leading-relaxed"
               role="alert"
             >
               {delError}

@@ -45,12 +45,12 @@ export function Card({
               )}
               <div className="min-w-0">
                 {title && (
-                  <h2 className="font-sans font-medium text-[1rem] text-white leading-snug truncate">
+                  <h2 className="font-sans font-medium text-title text-white leading-snug truncate">
                     {title}
                   </h2>
                 )}
                 {subtitle && (
-                  <p className="font-sans text-[0.75rem] text-muted truncate">{subtitle}</p>
+                  <p className="font-sans text-data text-muted truncate">{subtitle}</p>
                 )}
               </div>
             </div>
