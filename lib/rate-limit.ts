@@ -19,7 +19,13 @@ export async function checkRateLimit(
   const key = `${keyPrefix}${hashedIdentifier}`;
   const windowStart = new Date(Date.now() - windowSeconds * 1000).toISOString();
 
-  // 1. Count attempts in the active window
+  // Record first, then count: parallel requests each see the ones before them.
+  // Counting first let a burst of 100 simultaneous guesses all read "under the limit".
+  await sql`
+    INSERT INTO auth_attempts (key, ts)
+    VALUES (${key}, now());
+  `;
+
   const rows = (await sql`
     SELECT count(*)::int as count
     FROM auth_attempts
@@ -27,17 +33,9 @@ export async function checkRateLimit(
       AND ts >= ${windowStart}::timestamptz;
   `) as Array<{ count: number }>;
 
-  const currentCount = rows[0]?.count || 0;
-
-  if (currentCount >= maxAttempts) {
+  const count = rows[0]?.count || 0;
+  if (count > maxAttempts) {
     return { allowed: false, remaining: 0 };
   }
-
-  // 2. Record new attempt
-  await sql`
-    INSERT INTO auth_attempts (key, ts)
-    VALUES (${key}, now());
-  `;
-
-  return { allowed: true, remaining: maxAttempts - currentCount - 1 };
+  return { allowed: true, remaining: maxAttempts - count };
 }
