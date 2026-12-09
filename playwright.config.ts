@@ -15,6 +15,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: /devices\.spec\.ts/,
       use: {
         ...devices["Desktop Chrome"],
         launchOptions: {
@@ -26,6 +27,10 @@ export default defineConfig({
         },
       },
     },
+    // Phone and tablet profiles (viewport, pixel ratio, touch, user agent) for the device checks
+    { name: "android-phone", testMatch: /devices\.spec\.ts/, use: { ...devices["Pixel 7"] } },
+    { name: "android-tablet", testMatch: /devices\.spec\.ts/, use: { ...devices["Galaxy Tab S9"] } },
+    { name: "android-landscape", testMatch: /devices\.spec\.ts/, use: { ...devices["Galaxy S24 landscape"] } },
   ],
   webServer: {
     command: "./node_modules/.bin/next start -H 127.0.0.1 -p 3000",
