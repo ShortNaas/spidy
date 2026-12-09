@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { sql } from "@/lib/db";
-import { SESSION_COOKIE_NAME, SESSION_COOKIE_OPTIONS, getSessionUser } from "@/lib/auth";
+import { SESSION_COOKIE_NAME, SESSION_COOKIE_OPTIONS, getSessionUser, SESSION_EXPIRED_MESSAGE } from "@/lib/auth";
 
 const deleteAccountSchema = z.object({
   confirmEmail: z.string().min(1, "Email confirmation is required"),
@@ -12,7 +12,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const user = await getSessionUser(token);
 
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: SESSION_EXPIRED_MESSAGE }, { status: 401 });
   }
 
   let body: unknown;

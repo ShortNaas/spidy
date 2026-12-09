@@ -2,6 +2,8 @@ import { sql } from "@/lib/db";
 
 export const SESSION_COOKIE_NAME = "spidy_session";
 export const SESSION_MAX_AGE_SECONDS = 30 * 86400; // 30 days
+/** 401 text for form-facing routes; shown to users as-is, so plain language. */
+export const SESSION_EXPIRED_MESSAGE = "Your session has expired. Sign in again to continue.";
 
 export const SESSION_COOKIE_OPTIONS = {
   name: SESSION_COOKIE_NAME,

@@ -7,6 +7,7 @@ import {
   hashPassword,
   verifyPassword,
   hashToken,
+  SESSION_EXPIRED_MESSAGE,
 } from "@/lib/auth";
 
 const changePasswordSchema = z.object({
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const user = await getSessionUser(token);
 
   if (!user || !token) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: SESSION_EXPIRED_MESSAGE }, { status: 401 });
   }
 
   let body: unknown;

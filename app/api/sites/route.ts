@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { sql } from "@/lib/db";
-import { SESSION_COOKIE_NAME, getSessionUser } from "@/lib/auth";
+import { SESSION_COOKIE_NAME, getSessionUser, SESSION_EXPIRED_MESSAGE } from "@/lib/auth";
 
 const createSiteSchema = z.object({
   domain: z.string().min(1, "Domain is required").max(253),
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const user = await getSessionUser(token);
 
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: SESSION_EXPIRED_MESSAGE }, { status: 401 });
   }
 
   const sites = (await sql`
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const user = await getSessionUser(token);
 
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: SESSION_EXPIRED_MESSAGE }, { status: 401 });
   }
 
   // 1. Cap sites per user (max 10)
