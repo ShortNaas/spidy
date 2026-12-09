@@ -61,7 +61,8 @@ describe.skipIf(!TEST_DB)("dashboard queries on real-shaped data", () => {
   });
 
   it("referrers count landings, not every view", async () => {
-    const refs = await q.getTopReferrers(siteId, from, now);
+    // Last hour only: the rolled-up day 100 days back counts page views (5, no referrer) by design
+    const refs = await q.getTopReferrers(siteId, new Date(now.getTime() - 3600000), now);
     const visits = Object.fromEntries(refs.map((r) => [r.name, r.views]));
     expect(visits).toEqual({ "t.co": 1, "Direct / None": 2 }); // v1's /b and /c are not Direct
   });
