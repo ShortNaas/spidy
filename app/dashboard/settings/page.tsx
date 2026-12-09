@@ -113,7 +113,7 @@ export default function SettingsPage() {
           <ArrowLeft className="w-4 h-4 transition-transform duration-150 group-hover:-translate-x-0.5" />
           <span>Back to dashboard</span>
         </Link>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">Account Settings</h1>
+        <h1 className="text-heading leading-[1.15] font-semibold tracking-tight text-white">Account Settings</h1>
         <p className="text-label text-muted mt-1">
           Manage your account credentials and security preferences.
         </p>

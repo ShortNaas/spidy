@@ -108,7 +108,7 @@ export function FlowSankey({
           <Skeleton className="h-4 w-24" />
         </div>
         <Skeleton className="w-full h-52 rounded-3xl" />
-        <span className="text-xs text-muted font-mono mt-4">
+        <span className="text-data leading-4 text-muted font-mono mt-4">
           Computing user journey pathways...
         </span>
       </div>
@@ -120,8 +120,8 @@ export function FlowSankey({
       <div
         className={`flex flex-col items-center justify-center bg-surface border border-border rounded-3xl p-8 min-h-[360px] text-center sheen ${className}`}
       >
-        <span className="text-white text-sm font-medium mb-1">User Journey Flow</span>
-        <span className="text-muted text-xs">
+        <span className="text-white text-body leading-5 font-medium mb-1">User Journey Flow</span>
+        <span className="text-muted text-data leading-4">
           No multi-step visitor sessions detected in the selected time range.
         </span>
       </div>

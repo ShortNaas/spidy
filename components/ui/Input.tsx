@@ -35,7 +35,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             aria-invalid={error ? true : undefined}
             aria-describedby={messageId}
-            className={`w-full bg-subtle border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-muted outline-none transition-all duration-150 ${
+            className={`w-full bg-subtle border rounded-xl px-3.5 py-2.5 text-body leading-5 text-white placeholder:text-muted outline-none transition-all duration-150 ${
               icon ? "pl-10" : ""
             } ${
               error

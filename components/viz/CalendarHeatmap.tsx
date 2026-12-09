@@ -148,7 +148,7 @@ export function CalendarHeatmap({
         aria-label="Loading calendar heatmap"
       >
         <Skeleton className="w-full h-28 rounded-xl" />
-        <span className="text-xs text-muted font-mono mt-4">
+        <span className="text-data leading-4 text-muted font-mono mt-4">
           Loading 12-month calendar activity...
         </span>
       </div>

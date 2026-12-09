@@ -171,11 +171,11 @@ export function VizGalleryClient() {
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Tag>Design System Preview</Tag>
-            <h1 className="text-2xl font-semibold tracking-tight text-white font-sans">
+            <h1 className="text-heading leading-[1.15] font-semibold tracking-tight text-white font-sans">
               Spidy Visualization Gallery
             </h1>
           </div>
-          <p className="text-xs text-muted font-sans">
+          <p className="text-data leading-4 text-muted font-sans">
             Suite of privacy-first analytics visual components in the Ember Ramp &amp; NEXORA dark theme.
           </p>
         </div>
@@ -193,7 +193,7 @@ export function VizGalleryClient() {
       <div className="max-w-7xl mx-auto space-y-10">
         {/* 1. KPI Strip */}
         <section id="viz-kpi-strip" className="space-y-3">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+          <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
             1. KPI Strip (40px Poppins 300 &amp; Delta Badges)
           </h2>
           <KpiStrip data={MOCK_KPIS} loading={loadingToggle} />
@@ -202,14 +202,14 @@ export function VizGalleryClient() {
         {/* 2 & 3. Globe + Realtime Pulse Live */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div id="viz-globe-live" className="lg:col-span-2 space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+            <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
               2. Globe Live (Pure Gray Landmass &amp; Live White Blips)
             </h2>
             <GlobeLive markers={MOCK_MARKERS} loading={loadingToggle} />
           </div>
 
           <div id="viz-pulse-live" className="space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+            <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
               3. Pulse Live (1.5px White Stroke &amp; Ring-Dot End Marker)
             </h2>
             <PulseLive
@@ -223,7 +223,7 @@ export function VizGalleryClient() {
 
         {/* 4. World Choropleth */}
         <section id="viz-world-choropleth" className="space-y-3">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+          <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
             4. World Choropleth (Natural Earth Projection &amp; Ember Hatch Ramp)
           </h2>
           <WorldChoropleth data={MOCK_COUNTRIES} loading={loadingToggle} />
@@ -231,7 +231,7 @@ export function VizGalleryClient() {
 
         {/* 5. Flow Sankey */}
         <section id="viz-flow-sankey" className="space-y-3">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+          <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
             5. Flow Sankey (3px Left Edge &amp; 30% Link Opacity)
           </h2>
           <FlowSankey data={MOCK_FLOWS} loading={loadingToggle} />
@@ -239,7 +239,7 @@ export function VizGalleryClient() {
 
         {/* 6. Page Stream */}
         <section id="viz-page-stream" className="space-y-3">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+          <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
             6. Page Stream (Categorical Palette &amp; Hatch Beyond Series 4)
           </h2>
           <PageStream data={MOCK_STREAM} loading={loadingToggle} />
@@ -248,14 +248,14 @@ export function VizGalleryClient() {
         {/* 7 & 8. Heatmaps (Calendar + Hour Weekday) */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div id="viz-calendar-heatmap" className="space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+            <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
               7. Calendar Heatmap (6px Radius Squircle Cells &amp; 4 Swatches)
             </h2>
             <CalendarHeatmap data={MOCK_CALENDAR} loading={loadingToggle} />
           </div>
 
           <div id="viz-hour-weekday" className="space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+            <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
               8. Hour-Weekday Heatmap (7x24 Ember Matrix)
             </h2>
             <HourWeekdayHeatmap data={MOCK_HOUR_WEEKDAY} loading={loadingToggle} />
@@ -265,7 +265,7 @@ export function VizGalleryClient() {
         {/* 9. Extra Primitives: Bar Chart, Radial Gauge, Donut Chart */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
+            <h2 className="font-mono text-data leading-4 uppercase tracking-wider text-muted">
               9. Bar Chart (Hatched Ember &amp; Peak Pill)
             </h2>
             <BarChart

@@ -272,7 +272,7 @@ export default async function LandingPage() {
       </main>
 
       {/* 7. Footer: Wordmark, /privacy, source link */}
-      <footer className="border-t border-border py-12 bg-canvas text-xs text-muted font-sans">
+      <footer className="border-t border-border py-12 bg-canvas text-data leading-4 text-muted font-sans">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <Wordmark href="/" />

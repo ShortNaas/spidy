@@ -128,7 +128,7 @@ export function GlobeLive({
         aria-label="Loading realtime globe"
       >
         <div className="w-48 h-48 rounded-full border border-white/20 border-t-white animate-spin" />
-        <span className="absolute bottom-6 text-xs text-muted font-mono tabular-nums">
+        <span className="absolute bottom-6 text-data leading-4 text-muted font-mono tabular-nums">
           Initializing 3D coordinates...
         </span>
       </div>
@@ -202,7 +202,7 @@ export function GlobeLive({
       </div>
 
       {markers.length === 0 && (
-        <div className="absolute bottom-5 text-xs text-muted font-mono">
+        <div className="absolute bottom-5 text-data leading-4 text-muted font-mono">
           Awaiting live beacons in current window
         </div>
       )}

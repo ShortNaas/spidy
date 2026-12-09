@@ -108,7 +108,7 @@ export function PulseLive({
 
         <div className="text-right">
           <div className="font-sans text-data text-muted">Past 30 min</div>
-          <div className="text-xl font-mono font-semibold tabular-nums text-white mt-0.5">
+          <div className="text-subheading leading-7 font-mono font-semibold tabular-nums text-white mt-0.5">
             {totalViews.toLocaleString()}
           </div>
           <div className="text-micro font-mono text-muted mt-1">total views</div>

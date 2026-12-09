@@ -36,7 +36,7 @@ export default function PrivacyPage() {
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="space-y-4 mb-12 pb-8 border-b border-border">
           <Tag>Privacy-first architecture</Tag>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+          <h1 className="text-heading leading-[1.15] font-semibold tracking-tight text-white">
             Privacy principles <span className="text-muted font-normal">and architecture</span>
           </h1>
           <p className="text-body text-muted leading-relaxed">
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             <p>
               Raw IP addresses are never written to any database, persistent disk, or logs. When an event arrives at the collector endpoint, Spidy generates an anonymized visitor identifier using a cryptographically salted one-way hash:
             </p>
-            <pre className="bg-raised border border-border rounded-xl p-3.5 font-mono text-xs text-text overflow-x-auto select-all">
+            <pre className="bg-raised border border-border rounded-xl p-3.5 font-mono text-data leading-4 text-text overflow-x-auto select-all">
               sha256(SALT + utcDate + ip + userAgent).slice(0, 16)
             </pre>
             <p className="text-label text-muted">
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <footer className="border-t border-border py-8 text-center text-xs text-muted font-sans">
+      <footer className="border-t border-border py-8 text-center text-data leading-4 text-muted font-sans">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Wordmark href="/" className="text-[0.875rem]" />
