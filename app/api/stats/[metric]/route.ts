@@ -136,7 +136,7 @@ export async function GET(
           getTimeseries(siteId, fromDate, toDate, interval || "day"),
           getTopPages(siteId, fromDate, toDate, 8),
           getTopReferrers(siteId, fromDate, toDate, 8),
-          getTopCountries(siteId, fromDate, toDate, 10),
+          getTopCountries(siteId, fromDate, toDate, 250), // the map needs every country; the table shows the top 6
           getDevices(siteId, fromDate, toDate),
           getBrowsers(siteId, fromDate, toDate),
           getHourWeekdayMatrix(siteId, fromDate, toDate),
