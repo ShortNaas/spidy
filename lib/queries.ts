@@ -120,6 +120,7 @@ export async function getTimeseries(
       WHERE site_id = ${siteId}
         AND day >= ${fromDay}::date
         AND day <= ${toDay}::date
+        AND day < CURRENT_DATE - 90 -- RETENTION: raw events for these days are gone
       GROUP BY day
 
       UNION ALL
@@ -130,9 +131,7 @@ export async function getTimeseries(
         count(DISTINCT visitor)::int as visitors
       FROM events
       WHERE site_id = ${siteId}
-        AND ts::date NOT IN (
-          SELECT DISTINCT day FROM daily_stats WHERE site_id = ${siteId} AND day >= ${fromDay}::date
-        )
+        AND ts >= CURRENT_DATE - 90
         AND ts >= ${fromIso}::timestamptz
         AND ts <= ${toIso}::timestamptz
       GROUP BY ts::date
@@ -172,6 +171,7 @@ export async function getTopPages(
       WHERE site_id = ${siteId}
         AND day >= ${fromDay}::date
         AND day <= ${toDay}::date
+        AND day < CURRENT_DATE - 90 -- RETENTION: raw events for these days are gone
       GROUP BY path
 
       UNION ALL
@@ -182,9 +182,7 @@ export async function getTopPages(
         count(DISTINCT visitor)::int as visitors
       FROM events
       WHERE site_id = ${siteId}
-        AND ts::date NOT IN (
-          SELECT DISTINCT day FROM daily_stats WHERE site_id = ${siteId} AND day >= ${fromDay}::date
-        )
+        AND ts >= CURRENT_DATE - 90
         AND ts >= ${fromIso}::timestamptz
         AND ts <= ${toIso}::timestamptz
       GROUP BY path
@@ -225,6 +223,7 @@ export async function getTopReferrers(
       WHERE site_id = ${siteId}
         AND day >= ${fromDay}::date
         AND day <= ${toDay}::date
+        AND day < CURRENT_DATE - 90 -- RETENTION: raw events for these days are gone
       GROUP BY name
 
       UNION ALL
@@ -235,9 +234,7 @@ export async function getTopReferrers(
         count(DISTINCT visitor)::int as visitors
       FROM events
       WHERE site_id = ${siteId}
-        AND ts::date NOT IN (
-          SELECT DISTINCT day FROM daily_stats WHERE site_id = ${siteId} AND day >= ${fromDay}::date
-        )
+        AND ts >= CURRENT_DATE - 90
         AND ts >= ${fromIso}::timestamptz
         AND ts <= ${toIso}::timestamptz
       GROUP BY name
@@ -278,6 +275,7 @@ export async function getTopCountries(
       WHERE site_id = ${siteId}
         AND day >= ${fromDay}::date
         AND day <= ${toDay}::date
+        AND day < CURRENT_DATE - 90 -- RETENTION: raw events for these days are gone
       GROUP BY name
 
       UNION ALL
@@ -288,9 +286,7 @@ export async function getTopCountries(
         count(DISTINCT visitor)::int as visitors
       FROM events
       WHERE site_id = ${siteId}
-        AND ts::date NOT IN (
-          SELECT DISTINCT day FROM daily_stats WHERE site_id = ${siteId} AND day >= ${fromDay}::date
-        )
+        AND ts >= CURRENT_DATE - 90
         AND ts >= ${fromIso}::timestamptz
         AND ts <= ${toIso}::timestamptz
       GROUP BY name
@@ -326,6 +322,7 @@ export async function getDevices(siteId: string, from: Date, to: Date): Promise<
       WHERE site_id = ${siteId}
         AND day >= ${fromDay}::date
         AND day <= ${toDay}::date
+        AND day < CURRENT_DATE - 90 -- RETENTION: raw events for these days are gone
       GROUP BY name
 
       UNION ALL
@@ -336,9 +333,7 @@ export async function getDevices(siteId: string, from: Date, to: Date): Promise<
         count(DISTINCT visitor)::int as visitors
       FROM events
       WHERE site_id = ${siteId}
-        AND ts::date NOT IN (
-          SELECT DISTINCT day FROM daily_stats WHERE site_id = ${siteId} AND day >= ${fromDay}::date
-        )
+        AND ts >= CURRENT_DATE - 90
         AND ts >= ${fromIso}::timestamptz
         AND ts <= ${toIso}::timestamptz
       GROUP BY name
@@ -412,17 +407,16 @@ export async function getSankeyFlows(
   const fromIso = from.toISOString();
   const toIso = to.toISOString();
 
-  // Query ordered pageviews per session
+  // The tracker sends no session id; the daily visitor hash stands in for one
   const sessionPageviews = (await sql`
     WITH session_events AS (
       SELECT
-        session,
+        visitor,
         path,
         COALESCE(NULLIF(referrer, ''), 'Direct') as referrer,
-        ROW_NUMBER() OVER (PARTITION BY session ORDER BY ts ASC) as step
+        ROW_NUMBER() OVER (PARTITION BY visitor ORDER BY ts ASC) as step
       FROM events
       WHERE site_id = ${siteId}
-        AND session IS NOT NULL
         AND ts >= ${fromIso}::timestamptz
         AND ts <= ${toIso}::timestamptz
     )
@@ -432,7 +426,7 @@ export async function getSankeyFlows(
       COALESCE(s2.path, '(Exit)') as next_page,
       count(*)::int as flow_count
     FROM session_events s1
-    LEFT JOIN session_events s2 ON s1.session = s2.session AND s2.step = 2
+    LEFT JOIN session_events s2 ON s1.visitor = s2.visitor AND s2.step = 2
     WHERE s1.step = 1
     GROUP BY s1.referrer, s1.path, s2.path
     ORDER BY flow_count DESC
@@ -605,24 +599,22 @@ export async function getKpis(siteId: string, from: Date, to: Date): Promise<Kpi
     const aggRes = (await sql`
       SELECT
         count(*)::int as views,
-        count(DISTINCT visitor)::int as visitors,
-        count(DISTINCT session)::int as total_sessions
+        count(DISTINCT visitor)::int as visitors
       FROM events
       WHERE site_id = ${siteId}
         AND ts >= ${fIso}::timestamptz
         AND ts <= ${tIso}::timestamptz;
-    `) as Array<{ views: number; visitors: number; total_sessions: number }>;
+    `) as Array<{ views: number; visitors: number }>;
 
-    // Single-page session bounce count proxy
+    // Bounce proxy: visitors (daily hash) who viewed one page
     const bounceRes = (await sql`
       WITH session_counts AS (
-        SELECT session, count(*) as page_count
+        SELECT visitor, count(*) as page_count
         FROM events
         WHERE site_id = ${siteId}
-          AND session IS NOT NULL
           AND ts >= ${fIso}::timestamptz
           AND ts <= ${tIso}::timestamptz
-        GROUP BY session
+        GROUP BY visitor
       )
       SELECT count(*)::int as bounce_count
       FROM session_counts
@@ -631,9 +623,10 @@ export async function getKpis(siteId: string, from: Date, to: Date): Promise<Kpi
 
     // Top country
     const topCountryRes = (await sql`
-      SELECT COALESCE(NULLIF(country, ''), 'US') as country
+      SELECT country
       FROM events
       WHERE site_id = ${siteId}
+        AND country <> ''
         AND ts >= ${fIso}::timestamptz
         AND ts <= ${tIso}::timestamptz
       GROUP BY country
@@ -643,9 +636,8 @@ export async function getKpis(siteId: string, from: Date, to: Date): Promise<Kpi
 
     const views = aggRes[0]?.views || 0;
     const visitors = aggRes[0]?.visitors || 0;
-    const totalSessions = aggRes[0]?.total_sessions || 0;
     const bounceCount = bounceRes[0]?.bounce_count || 0;
-    const bounceRate = totalSessions > 0 ? Math.round((bounceCount / totalSessions) * 100) : 0;
+    const bounceRate = visitors > 0 ? Math.round((bounceCount / visitors) * 100) : 0;
     const topCountry = topCountryRes[0]?.country || "—";
 
     return { views, visitors, bounceRate, topCountry };
