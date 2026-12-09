@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { HeroGlobe } from "@/components/landing/HeroGlobe";
 import { ShowcaseFrame } from "@/components/landing/ShowcaseFrame";
 import demoData from "@/lib/demo-data.json";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata = {
   title: { absolute: "Spidy · Privacy-First Web Analytics" },
@@ -18,7 +19,7 @@ export const metadata = {
     description:
       "Cookieless web analytics with stunning interactive visualizations. Zero IP tracking, 100% GDPR compliant.",
     type: "website",
-    url: "https://spidy.dev",
+    url: SITE_URL,
   },
 };
 
@@ -173,7 +174,7 @@ export default async function LandingPage() {
                   Paste the 869-byte tag
                 </h3>
                 <div className="bg-raised border border-border rounded-xl p-3 font-mono text-micro text-white/90 break-all select-all">
-                  &lt;script defer src=&quot;https://spidy.dev/a.js&quot; data-site=&quot;your_site_id&quot;&gt;&lt;/script&gt;
+                  &lt;script defer src=&quot;{SITE_URL}/s.js&quot; data-site=&quot;your_site_id&quot;&gt;&lt;/script&gt;
                 </div>
                 <div className="font-mono text-micro text-muted">
                   869 bytes · 0 dependencies · 0 cookies
