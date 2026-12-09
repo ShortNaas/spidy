@@ -39,19 +39,14 @@ Spidy was architected from the ground up to respect user sovereignty and comply 
 
 Add the embed script to your website's `<head>` or `<body>`.
 
-### Standard Embed
-
-```html
-<script defer data-site="your-site-id" src="https://your-spidy-instance.vercel.app/a.js"></script>
-```
-
-### Adblock-Resilient Embed
-
-Spidy includes neutral alias endpoints out of the box (`/s.js` serving the tracker and `/api/e` receiving beacons) to prevent false-positive adblock disruptions:
+The dashboard's "Show snippet" button gives you this tag with your site id filled in:
 
 ```html
 <script defer data-site="your-site-id" src="https://your-spidy-instance.vercel.app/s.js"></script>
 ```
+
+`/s.js` and the `/api/e` endpoint it beacons to are neutral names, so ad blockers are less likely to
+block them. The original `/a.js` → `/api/collect` pair still works but is easier for blocklists to match.
 
 ---
 

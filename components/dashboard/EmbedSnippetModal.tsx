@@ -57,7 +57,8 @@ export function EmbedSnippetModal({
   }, [onClose]);
 
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const embedSnippet = `<script defer src="${origin}/a.js" data-site="${siteId}"></script>`;
+  // /s.js (beacons to /api/e) is the neutral alias; /a.js + /api/collect look like analytics to ad blockers
+  const embedSnippet = `<script defer src="${origin}/s.js" data-site="${siteId}"></script>`;
 
   // Focus trap, initial focus, and return focus
   useEffect(() => {

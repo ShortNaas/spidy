@@ -64,7 +64,7 @@ test.describe("Embed Snippet Modal & Toast Verification", () => {
     await expect(snippetCode).toBeVisible();
     const snippetText = await snippetCode.innerText();
     expect(snippetText).toContain('<script defer src="');
-    expect(snippetText).toContain('/a.js" data-site=');
+    expect(snippetText).toContain('/s.js" data-site=');
 
     // Verify NO "Done" button
     const doneButton = dialog.locator('button:has-text("Done")');
@@ -124,7 +124,7 @@ test.describe("Embed Snippet Modal & Toast Verification", () => {
     // Verify clipboard content
     const clipboardContent = await page.evaluate(() => navigator.clipboard.readText());
     expect(clipboardContent).toContain('<script defer src="');
-    expect(clipboardContent).toContain('/a.js" data-site=');
+    expect(clipboardContent).toContain('/s.js" data-site=');
 
     // 11. Navigate to Empty Dashboard
     await page.locator('a:has-text("Skip to dashboard →")').click();
