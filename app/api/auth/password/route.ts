@@ -9,6 +9,7 @@ import {
   hashToken,
   SESSION_EXPIRED_MESSAGE,
 } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, "Current password is required"),
@@ -50,6 +51,15 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   if (!userRows || userRows.length === 0) {
     return NextResponse.json({ error: "User not found" }, { status: 404 });
+  }
+
+  // Same budget as login, so a stolen session cookie can't brute-force the current password
+  const { allowed } = await checkRateLimit("login:", user.id, 10, 900);
+  if (!allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts. Please try again later." },
+      { status: 429 }
+    );
   }
 
   const isValid = await verifyPassword(currentPassword, userRows[0].password_hash);
