@@ -3,6 +3,7 @@ import { z } from "zod";
 import { sql } from "@/lib/db";
 import { hashPassword, createSession, SESSION_COOKIE_OPTIONS } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { uniqueViolation } from "@/lib/db-errors";
 
 const registerSchema = z.object({
   email: z.string().email("Invalid email format").max(255),
@@ -50,19 +51,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const password = parsed.data.password;
 
   try {
-    // 4. Check for duplicate email (generic error to avoid email enumeration)
-    const existing = (await sql`
-      SELECT id FROM users WHERE email = ${email};
-    `) as Array<{ id: string }>;
-
-    if (existing && existing.length > 0) {
-      return NextResponse.json(
-        { error: "Unable to complete registration. Please check your credentials or log in." },
-        { status: 400 }
-      );
-    }
-
-    // 5. Hash password with argon2id and insert user
+    // 4. Hash password with argon2id and insert user
     const passwordHash = await hashPassword(password);
     const userRows = (await sql`
       INSERT INTO users (email, password_hash)
@@ -75,7 +64,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       throw new Error("Failed to insert user record");
     }
 
-    // 6. Create session and set cookie
+    // 5. Create session and set cookie
     const rawToken = await createSession(user.id);
     const response = NextResponse.json(
       {
@@ -92,6 +81,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
     return response;
   } catch (err) {
+    // Taken email: the unique index decides, so a double-submit can't slip past a pre-check.
+    // Generic text avoids confirming which emails have accounts.
+    if (uniqueViolation(err) !== null) {
+      return NextResponse.json(
+        { error: "Unable to complete registration. Please check your credentials or log in." },
+        { status: 400 }
+      );
+    }
     console.error("Registration error:", err);
     return NextResponse.json({ error: "Registration failed. Please try again." }, { status: 500 });
   }

@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { sql } from "@/lib/db";
+import { uniqueViolation } from "@/lib/db-errors";
 import { SESSION_COOKIE_NAME, getSessionUser, SESSION_EXPIRED_MESSAGE } from "@/lib/auth";
 
 const createSiteSchema = z.object({
@@ -91,19 +92,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  // 3. Check domain uniqueness
-  const existing = (await sql`
-    SELECT id FROM sites WHERE domain = ${domain};
-  `) as Array<{ id: string }>;
-
-  if (existing.length > 0) {
-    return NextResponse.json(
-      { error: "A site with this domain already exists" },
-      { status: 400 }
-    );
-  }
-
-  // 4. Create site with public site_id (retries on unique-constraint conflict)
+  // 3. Create site with public site_id (retries on id clash; the unique index rejects taken domains)
   let attempts = 0;
   while (attempts < 3) {
     attempts++;
@@ -118,16 +107,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
       return NextResponse.json({ site: rows[0] }, { status: 201 });
     } catch (err: unknown) {
-      const isPkConflict =
-        typeof err === "object" &&
-        err !== null &&
-        "code" in err &&
-        (err as { code?: string }).code === "23505" &&
-        ((err as { constraint_name?: string }).constraint_name === "sites_pkey" ||
-          (err as { message?: string }).message?.includes("sites_pkey"));
-
-      if (isPkConflict && attempts < 3) {
-        continue;
+      const conflict = uniqueViolation(err);
+      if (conflict?.includes("sites_pkey")) {
+        if (attempts < 3) continue;
+      } else if (conflict !== null) {
+        return NextResponse.json(
+          { error: "A site with this domain already exists" },
+          { status: 400 }
+        );
       }
       console.error("Failed to create site:", err);
       return NextResponse.json({ error: "Failed to create site" }, { status: 500 });
